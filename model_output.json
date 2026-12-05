@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:37:05.148250+00:00",
+  "generated_at": "2026-12-05T01:23:21.523587+00:00",
   "indicators": [
     {
       "name": "HY Credit Spreads",
@@ -68,7 +68,7 @@
           "label": "Interest on Reserve Balances",
           "series": "IORB",
           "value": 3.9,
-          "date": "2026-12-04"
+          "date": "2026-12-07"
         },
         {
           "label": "Effective Fed Funds Rate",
@@ -143,8 +143,8 @@
         {
           "label": "Overnight reverse repo ($bn)",
           "series": "RRPONTSYD",
-          "value": 0.94,
-          "date": "2026-12-03"
+          "value": 0.504,
+          "date": "2026-12-04"
         },
         {
           "label": "net liquidity",
@@ -155,7 +155,7 @@
       ],
       "flag": "Replaces four indicators (Fed Balance Sheet, Bank Reserves, TGA, Liquidity Flow Stress) that read the same balance sheet twice over.",
       "steps": [
-        "net liquidity = assets 6,737,773 \u2212 TGA 962,700 \u2212 RRP 940 = 5,774,197 $mm",
+        "net liquidity = assets 6,737,773 \u2212 TGA 962,700 \u2212 RRP 504 = 5,774,197 $mm",
         "net liquidity now 5,774,197, 20 observations ago 5,986,659",
         "change = -212,462",
         "pool = the last 120 such changes, ranging -569,840 to 363,711",
@@ -191,9 +191,9 @@
       "name": "Treasury Vol Proxy (MOVE-style)",
       "category": "Rates",
       "weight": 0.07,
-      "reading": 40.40000000000006,
+      "reading": 48.400000000000034,
       "units": "0\u2013100",
-      "score": 40.40000000000006,
+      "score": 48.400000000000034,
       "source_note": "synthetic proxy from 2Y/10Y 5-day moves \u2014 the real MOVE index isn\u2019t freely available via FRED",
       "formula": "clamp((|2Y 5-day move in bps| \u00d7 0.6 + |10Y 5-day move in bps| \u00d7 0.4) \u00d7 2, 0, 100)",
       "inputs": [
@@ -201,96 +201,96 @@
           "label": "2-year Treasury yield",
           "series": "DGS2",
           "value": 4.86,
-          "date": "2026-12-02"
+          "date": "2026-12-03"
         },
         {
           "label": "2-year, 5 sessions ago",
           "series": "DGS2",
-          "value": 4.63,
-          "date": "2026-11-24"
+          "value": 4.61,
+          "date": "2026-11-25"
         },
         {
           "label": "10-year Treasury yield",
           "series": "DGS10",
-          "value": 5.07,
-          "date": "2026-12-02"
+          "value": 5.08,
+          "date": "2026-12-03"
         },
         {
           "label": "10-year, 5 sessions ago",
           "series": "DGS10",
-          "value": 4.91,
-          "date": "2026-11-24"
+          "value": 4.85,
+          "date": "2026-11-25"
         },
         {
           "label": "|2Y 5-day move|",
-          "value": 23.000000000000043,
+          "value": 25.0,
           "units": "bps",
           "derived": true
         },
         {
           "label": "|10Y 5-day move|",
-          "value": 16.000000000000014,
+          "value": 23.000000000000043,
           "units": "bps",
           "derived": true
         }
       ],
       "steps": [
-        "2Y moved 4.8600 \u2212 4.6300 \u2192 |23.00|bp over 5 sessions",
-        "10Y moved 5.0700 \u2212 4.9100 \u2192 |16.00|bp over 5 sessions",
-        "weighted: 23.00 \u00d7 0.6 + 16.00 \u00d7 0.4 = 20.20",
-        "clamp(20.20 \u00d7 2) = 40.40",
-        "contribution to overall risk: 40.40 \u00d7 7% = 2.83"
+        "2Y moved 4.8600 \u2212 4.6100 \u2192 |25.00|bp over 5 sessions",
+        "10Y moved 5.0800 \u2212 4.8500 \u2192 |23.00|bp over 5 sessions",
+        "weighted: 25.00 \u00d7 0.6 + 23.00 \u00d7 0.4 = 24.20",
+        "clamp(24.20 \u00d7 2) = 48.40",
+        "contribution to overall risk: 48.40 \u00d7 7% = 3.39"
       ],
-      "weighted": 2.8280000000000047
+      "weighted": 3.3880000000000026
     },
     {
       "name": "Real 10-Year Yield",
       "category": "Rates",
       "weight": 0.05,
-      "reading": 2.91,
+      "reading": 2.95,
       "units": "%",
-      "score": 99.0,
+      "score": 99.8,
       "formula": "Percentile rank of the 10-year TIPS yield within its own trailing 1000 observations.",
       "inputs": [
         {
           "label": "10-year Treasury inflation-indexed yield",
           "series": "DFII10",
-          "value": 2.91,
-          "date": "2026-12-02"
+          "value": 2.95,
+          "date": "2026-12-03"
         }
       ],
       "flag": "New. Replaces the separately-weighted nominal 2Y and 10Y, which were each also counted inside the Treasury Vol Proxy.",
       "steps": [
         "pool = last 1000 observations of DFII10, ranging 1.06 to 2.95",
-        "990 of those 1000 sit below the current 2.91",
-        "990 \u00f7 1000 = 99.00 \u2192 score 99.00",
-        "contribution to overall risk: 99.00 \u00d7 5% = 4.95"
+        "998 of those 1000 sit below the current 2.95",
+        "998 \u00f7 1000 = 99.80 \u2192 score 99.80",
+        "contribution to overall risk: 99.80 \u00d7 5% = 4.99"
       ],
-      "weighted": 4.95
+      "weighted": 4.99
     },
     {
       "name": "Yield Curve (10Y \u2212 3M)",
       "category": "Rates",
       "weight": 0.04,
-      "reading": 0.74,
+      "reading": 0.67,
       "units": "pct pts",
-      "score": 31.5,
+      "score": 33.25,
       "formula": "clamp(50 \u2212 25 \u00d7 (10Y \u2212 3M), 0, 100). Reads 50 at a flat curve and rises as it inverts.",
       "inputs": [
         {
           "label": "10-year minus 3-month spread",
           "series": "T10Y3M",
-          "value": 0.74,
-          "date": "2026-12-03"
+          "value": 0.67,
+          "date": "2026-12-04"
         }
       ],
       "flag": "Replaces 2s10s, which carried 0% weight because it was the difference of two already-scored yields. 10Y\u22123M is a distinct series with the stronger recession record.",
       "steps": [
-        "10Y \u2212 3M = 0.740 percentage points",
-        "clamp(50 \u2212 25 \u00d7 0.740) = 31.50",
-        "contribution to overall risk: 31.50 \u00d7 4% = 1.26"
+        "10Y \u2212 3M = 0.670 percentage points",
+        "clamp(50 \u2212 25 \u00d7 0.670) = 33.25",
+        "contribution to overall risk: 33.25 \u00d7 4% = 1.33"
       ],
-      "weighted": 1.26
+      "weighted": 1.33
     },
     {
       "name": "Market Volatility",
@@ -346,45 +346,45 @@
       "name": "Equity Breadth",
       "category": "Market / Macro",
       "weight": 0.08,
-      "reading": 28.29098146176834,
+      "reading": 48.70071439634594,
       "units": "0\u2013100",
-      "score": 28.29098146176834,
+      "score": 48.70071439634594,
       "source_note": "live via SPY/RSP \u2014 unavailable in the original workbook",
       "formula": "clamp(50 \u2212 (5-day RSP-vs-SPY spread \u00d7 12 + 20-day spread \u00d7 7), 0, 100). Equal-weight lagging cap-weight means a narrow market.",
       "inputs": [
         {
           "label": "S&P 500 ETF, last close",
           "series": "SPY",
-          "value": 728.659912109375,
+          "value": 739.1799926757812,
           "date": null
         },
         {
           "label": "Equal-weight S&P ETF, last close",
           "series": "RSP",
-          "value": 219.88999938964844,
+          "value": 219.94000244140625,
           "date": null
         },
         {
           "label": "5-day breadth spread",
-          "value": 0.6444822495261127,
+          "value": -1.1536246442592213,
           "units": "%",
           "derived": true
         },
         {
           "label": "20-day breadth spread",
-          "value": 1.996461649131187,
+          "value": 2.16325447639496,
           "units": "%",
           "derived": true
         }
       ],
       "flag": "Merges S&P 500 Breadth and Market Participation Momentum, which used these same two spreads and correlated at 0.989.",
       "steps": [
-        "RSP vs SPY over 5 sessions = 0.644%  (equal-weight minus cap-weight)",
-        "RSP vs SPY over 20 sessions = 1.996%",
-        "clamp(50 \u2212 (0.644 \u00d7 12 + 1.996 \u00d7 7)) = 28.29",
-        "contribution to overall risk: 28.29 \u00d7 8% = 2.26"
+        "RSP vs SPY over 5 sessions = -1.154%  (equal-weight minus cap-weight)",
+        "RSP vs SPY over 20 sessions = 2.163%",
+        "clamp(50 \u2212 (-1.154 \u00d7 12 + 2.163 \u00d7 7)) = 48.70",
+        "contribution to overall risk: 48.70 \u00d7 8% = 3.90"
       ],
-      "weighted": 2.263278516941467
+      "weighted": 3.896057151707675
     },
     {
       "name": "Financial Conditions (NFCI)",
@@ -536,7 +536,7 @@
           "label": "Interest on Reserve Balances",
           "series": "IORB",
           "value": 3.9,
-          "date": "2026-12-04"
+          "date": "2026-12-07"
         },
         {
           "label": "SOFR \u2212 IORB",
@@ -577,15 +577,15 @@
       "weighted": 0.0
     }
   ],
-  "overall_risk": 57.702017038285675,
+  "overall_risk": 60.00479567305188,
   "effective_weight": 1.0000000000000002,
   "category_scores": {
     "Liquidity": 60.82169444444447,
     "Credit": 87.19000000000001,
-    "Rates": 56.48750000000003,
-    "Market / Macro": 33.32216799387736
+    "Rates": 60.675000000000026,
+    "Market / Macro": 39.153520260899526
   },
-  "inflationary_pressure": 60.63942500000003,
+  "inflationary_pressure": 62.50580000000002,
   "fx_stress": 7.814032059559915,
   "usd_transmission": {
     "r_60d": 0.251,
@@ -600,9 +600,9 @@
       "DTWEXBGS"
     ]
   },
-  "regime": "Deflationary / Funding Crisis",
+  "regime": "Inflationary Tightening",
   "asset_outlook": {
-    "regime": "Deflationary / Funding Crisis",
+    "regime": "Inflationary Tightening",
     "assets": [
       {
         "name": "S&P 500",
@@ -615,50 +615,50 @@
       {
         "name": "Nasdaq / Growth",
         "ticker": "QQQ",
-        "likely_direction": "DOWN",
+        "likely_direction": "DOWN STRONG",
         "fx_transmission": "USD funding",
         "interpretation": "Broad USD strength can tighten global liquidity",
-        "direction_rank": -1
+        "direction_rank": -2
       },
       {
         "name": "Small Caps",
         "ticker": "IWM",
-        "likely_direction": "DOWN STRONG",
+        "likely_direction": "DOWN",
         "fx_transmission": "USD funding",
         "interpretation": "Broad USD strength often pressures high-duration growth",
-        "direction_rank": -2
+        "direction_rank": -1
       },
       {
         "name": "Value Stocks",
         "ticker": "VTV",
-        "likely_direction": "DOWN",
+        "likely_direction": "MIXED / DOWN",
         "fx_transmission": "USD / growth",
         "interpretation": "Strong USD can pressure smaller domestic/leveraged firms less directly than EM",
-        "direction_rank": -1
+        "direction_rank": -0.5
       },
       {
         "name": "High Dividend Stocks",
         "ticker": "VYM",
-        "likely_direction": "DOWN",
+        "likely_direction": "MIXED",
         "fx_transmission": "USD",
         "interpretation": "Strong USD can weigh on multinational earnings",
-        "direction_rank": -1
+        "direction_rank": 0
       },
       {
         "name": "High-Yield Bonds",
         "ticker": "HYG",
-        "likely_direction": "DOWN STRONG",
+        "likely_direction": "DOWN",
         "fx_transmission": "USD funding",
         "interpretation": "Dollar stress can widen HY spreads",
-        "direction_rank": -2
+        "direction_rank": -1
       },
       {
         "name": "Investment-Grade Bonds",
         "ticker": "LQD",
-        "likely_direction": "UP / MIXED",
+        "likely_direction": "DOWN",
         "fx_transmission": "USD / rates",
         "interpretation": "Depends on whether FX stress is inflationary or deflationary",
-        "direction_rank": 0.5
+        "direction_rank": -1
       },
       {
         "name": "Short Treasuries / T-Bills",
@@ -671,90 +671,90 @@
       {
         "name": "Long Treasuries",
         "ticker": "TLT",
-        "likely_direction": "UP STRONG",
+        "likely_direction": "DOWN STRONG",
         "fx_transmission": "Safe haven",
         "interpretation": "Can benefit in deflationary stress; hurt in inflationary tightening",
-        "direction_rank": 2
+        "direction_rank": -2
       },
       {
         "name": "U.S. Dollar",
         "ticker": "DXY / UUP",
-        "likely_direction": "UP initially",
+        "likely_direction": "UP",
         "fx_transmission": "Direct",
         "interpretation": "This is itself the USD signal",
-        "direction_rank": 0.5
+        "direction_rank": 1
       },
       {
         "name": "Gold",
         "ticker": "GLD",
-        "likely_direction": "UP after liquidation",
+        "likely_direction": "MIXED",
         "fx_transmission": "Safe haven",
         "interpretation": "Gold often benefits after acute liquidation passes",
-        "direction_rank": 0.5
+        "direction_rank": 0
       },
       {
         "name": "Silver",
         "ticker": "SLV",
-        "likely_direction": "MIXED",
+        "likely_direction": "MIXED / DOWN",
         "fx_transmission": "Growth / USD",
         "interpretation": "Sensitive to USD and industrial-growth expectations",
-        "direction_rank": 0
+        "direction_rank": -0.5
       },
       {
         "name": "Broad Commodities",
         "ticker": "DBC",
-        "likely_direction": "DOWN",
+        "likely_direction": "UP / MIXED",
         "fx_transmission": "USD inverse",
         "interpretation": "Broad commodities often face headwind from stronger USD",
-        "direction_rank": -1
+        "direction_rank": 0.5
       },
       {
         "name": "Oil",
         "ticker": "USO / CL",
-        "likely_direction": "DOWN",
+        "likely_direction": "UP / MIXED",
         "fx_transmission": "USD / growth",
         "interpretation": "Strong USD and growth fear often weigh on oil",
-        "direction_rank": -1
+        "direction_rank": 0.5
       },
       {
         "name": "REITs",
         "ticker": "VNQ",
-        "likely_direction": "MIXED / UP",
+        "likely_direction": "DOWN",
         "fx_transmission": "Rates / USD",
         "interpretation": "Sensitive to yields and global funding",
-        "direction_rank": 0.5
+        "direction_rank": -1
       },
       {
         "name": "Utilities",
         "ticker": "XLU",
-        "likely_direction": "UP",
+        "likely_direction": "DOWN / MIXED",
         "fx_transmission": "Defensive",
         "interpretation": "Often relative outperformer in risk-off regimes",
-        "direction_rank": 1
+        "direction_rank": -0.5
       },
       {
         "name": "Consumer Staples",
         "ticker": "XLP",
-        "likely_direction": "RELATIVE UP",
+        "likely_direction": "MIXED",
         "fx_transmission": "Defensive",
         "interpretation": "Often relative outperformer",
-        "direction_rank": 0.5
+        "direction_rank": 0
       },
       {
         "name": "Financials",
         "ticker": "XLF",
-        "likely_direction": "DOWN",
+        "likely_direction": "MIXED",
         "fx_transmission": "Funding",
         "interpretation": "Credit/funding stress is negative",
-        "direction_rank": -1
+        "direction_rank": 0
       },
       {
         "name": "Bitcoin",
         "ticker": "BTC",
-        "likely_direction": "DOWN initially",
+        "likely_direction": "DOWN",
         "fx_transmission": "Carry / liquidity",
         "interpretation": "Very sensitive to carry unwind and USD liquidity",
-        "direction_rank": -0.5
+        "direction_rank": -1
       },
       {
         "name": "Crypto ex-BTC",
@@ -782,16 +782,15 @@
       }
     ],
     "most_favored": [
-      "Long Treasuries",
       "Short Treasuries / T-Bills",
-      "Utilities",
-      "Investment-Grade Bonds",
-      "U.S. Dollar"
+      "U.S. Dollar",
+      "Broad Commodities",
+      "Oil"
     ],
     "least_favored": [
       "Crypto ex-BTC",
-      "High-Yield Bonds",
-      "Small Caps",
+      "Long Treasuries",
+      "Nasdaq / Growth",
       "Emerging-Market Bonds",
       "Emerging-Market Stocks"
     ],
@@ -898,14 +897,14 @@
     },
     "IORB": {
       "latest": 3.9,
-      "date": "2026-12-04",
-      "obs": 1955,
+      "date": "2026-12-07",
+      "obs": 1958,
       "prev_1": 3.9,
-      "prev_1_date": "2026-12-03",
+      "prev_1_date": "2026-12-06",
       "prev_5": 3.9,
-      "prev_5_date": "2026-11-29",
+      "prev_5_date": "2026-12-02",
       "prev_20": 3.9,
-      "prev_20_date": "2026-11-14",
+      "prev_20_date": "2026-11-17",
       "min": 0.15,
       "max": 5.4,
       "first_date": "2021-07-29"
@@ -913,7 +912,7 @@
     "VIXCLS": {
       "latest": 18.46,
       "date": "2026-12-03",
-      "obs": 2787,
+      "obs": 2786,
       "prev_1": 18.38,
       "prev_1_date": "2026-12-02",
       "prev_5": 26.8,
@@ -922,68 +921,68 @@
       "prev_20_date": "2026-11-05",
       "min": 9.14,
       "max": 82.69,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DGS2": {
       "latest": 4.86,
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "obs": 2736,
-      "prev_1": 4.84,
-      "prev_1_date": "2026-12-01",
-      "prev_5": 4.63,
-      "prev_5_date": "2026-11-24",
-      "prev_20": 4.59,
-      "prev_20_date": "2026-11-02",
+      "prev_1": 4.86,
+      "prev_1_date": "2026-12-02",
+      "prev_5": 4.61,
+      "prev_5_date": "2026-11-25",
+      "prev_20": 4.61,
+      "prev_20_date": "2026-11-03",
       "min": 0.09,
       "max": 5.19,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DGS10": {
-      "latest": 5.07,
-      "date": "2026-12-02",
+      "latest": 5.08,
+      "date": "2026-12-03",
       "obs": 2736,
-      "prev_1": 5.06,
-      "prev_1_date": "2026-12-01",
-      "prev_5": 4.91,
-      "prev_5_date": "2026-11-24",
-      "prev_20": 4.91,
-      "prev_20_date": "2026-11-02",
+      "prev_1": 5.07,
+      "prev_1_date": "2026-12-02",
+      "prev_5": 4.85,
+      "prev_5_date": "2026-11-25",
+      "prev_20": 4.95,
+      "prev_20_date": "2026-11-03",
       "min": 0.52,
       "max": 5.31,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DFII10": {
-      "latest": 2.91,
-      "date": "2026-12-02",
+      "latest": 2.95,
+      "date": "2026-12-03",
       "obs": 2736,
-      "prev_1": 2.88,
-      "prev_1_date": "2026-12-01",
-      "prev_5": 2.79,
-      "prev_5_date": "2026-11-24",
-      "prev_20": 2.62,
-      "prev_20_date": "2026-11-02",
+      "prev_1": 2.91,
+      "prev_1_date": "2026-12-02",
+      "prev_5": 2.73,
+      "prev_5_date": "2026-11-25",
+      "prev_20": 2.65,
+      "prev_20_date": "2026-11-03",
       "min": -1.19,
       "max": 2.95,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "T10Y3M": {
-      "latest": 0.74,
-      "date": "2026-12-03",
+      "latest": 0.67,
+      "date": "2026-12-04",
       "obs": 2737,
       "prev_1": 0.74,
-      "prev_1_date": "2026-12-02",
-      "prev_5": 0.51,
-      "prev_5_date": "2026-11-25",
-      "prev_20": 0.74,
-      "prev_20_date": "2026-11-03",
+      "prev_1_date": "2026-12-03",
+      "prev_5": 0.59,
+      "prev_5_date": "2026-11-27",
+      "prev_20": 0.69,
+      "prev_20_date": "2026-11-04",
       "min": -1.89,
       "max": 2.27,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DTWEXBGS": {
       "latest": 123.9881,
       "date": "2026-11-27",
-      "obs": 2726,
+      "obs": 2725,
       "prev_1": 124.1034,
       "prev_1_date": "2026-11-25",
       "prev_5": 123.5253,
@@ -992,7 +991,7 @@
       "prev_20_date": "2026-10-28",
       "min": 106.4877,
       "max": 130.0413,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "WALCL": {
       "latest": 6737773.0,
@@ -1037,18 +1036,18 @@
       "first_date": "2015-12-23"
     },
     "RRPONTSYD": {
-      "latest": 0.94,
-      "date": "2026-12-03",
+      "latest": 0.504,
+      "date": "2026-12-04",
       "obs": 2729,
-      "prev_1": 0.876,
-      "prev_1_date": "2026-12-02",
-      "prev_5": 0.3,
-      "prev_5_date": "2026-11-25",
-      "prev_20": 0.427,
-      "prev_20_date": "2026-11-03",
+      "prev_1": 0.94,
+      "prev_1_date": "2026-12-03",
+      "prev_5": 0.35,
+      "prev_5_date": "2026-11-27",
+      "prev_20": 0.225,
+      "prev_20_date": "2026-11-04",
       "min": 0.0,
       "max": 2553.716,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "NFCI": {
       "latest": -0.407,
@@ -1067,7 +1066,7 @@
     "EFFR": {
       "latest": 3.89,
       "date": "2026-12-03",
-      "obs": 2749,
+      "obs": 2748,
       "prev_1": 3.89,
       "prev_1_date": "2026-12-02",
       "prev_5": 3.88,
@@ -1076,7 +1075,7 @@
       "prev_20_date": "2026-11-03",
       "min": 0.04,
       "max": 5.33,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "SOFR25": {
       "latest": 3.91,
@@ -1109,7 +1108,7 @@
     "DEXJPUS": {
       "latest": 159.28,
       "date": "2026-11-23",
-      "obs": 2728,
+      "obs": 2727,
       "prev_1": 158.76,
       "prev_1_date": "2026-11-20",
       "prev_5": 159.65,
@@ -1118,12 +1117,12 @@
       "prev_20_date": "2026-10-23",
       "min": 100.07,
       "max": 163.86,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DEXUSEU": {
       "latest": 1.0894,
       "date": "2026-11-23",
-      "obs": 2728,
+      "obs": 2727,
       "prev_1": 1.0981,
       "prev_1_date": "2026-11-20",
       "prev_5": 1.1004,
@@ -1132,12 +1131,12 @@
       "prev_20_date": "2026-10-23",
       "min": 0.9616,
       "max": 1.2488,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DEXCHUS": {
       "latest": 6.6643,
       "date": "2026-11-23",
-      "obs": 2728,
+      "obs": 2727,
       "prev_1": 6.677,
       "prev_1_date": "2026-11-20",
       "prev_5": 6.6642,
@@ -1146,12 +1145,12 @@
       "prev_20_date": "2026-10-23",
       "min": 6.2649,
       "max": 7.3499,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DEXSZUS": {
       "latest": 0.8426,
       "date": "2026-11-23",
-      "obs": 2728,
+      "obs": 2727,
       "prev_1": 0.8394,
       "prev_1_date": "2026-11-20",
       "prev_5": 0.8399,
@@ -1160,12 +1159,12 @@
       "prev_20_date": "2026-10-23",
       "min": 0.7666,
       "max": 1.0334,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     },
     "DEXUSAL": {
       "latest": 0.6621,
       "date": "2026-11-23",
-      "obs": 2728,
+      "obs": 2727,
       "prev_1": 0.6639,
       "prev_1_date": "2026-11-20",
       "prev_5": 0.6749,
@@ -1174,15 +1173,11 @@
       "prev_20_date": "2026-10-23",
       "min": 0.5755,
       "max": 0.8105,
-      "first_date": "2015-12-22"
+      "first_date": "2015-12-23"
     }
   },
   "asset_price_history": {
     "S&P 500": [
-      {
-        "date": "2026-04-28",
-        "value": 708.1028442382812
-      },
       {
         "date": "2026-04-29",
         "value": 707.993408203125
@@ -1790,28 +1785,20 @@
       {
         "date": "2026-12-03",
         "value": 739.1799926757812
-      },
-      {
-        "date": "2026-12-04",
-        "value": 728.659912109375
       }
     ],
     "Nasdaq / Growth": [
-      {
-        "date": "2026-04-28",
-        "value": 656.1444702148438
-      },
       {
         "date": "2026-04-29",
         "value": 660.1558837890625
       },
       {
         "date": "2026-04-30",
-        "value": 666.3126831054688
+        "value": 666.3126220703125
       },
       {
         "date": "2026-05-01",
-        "value": 672.7090454101562
+        "value": 672.708984375
       },
       {
         "date": "2026-05-04",
@@ -1835,7 +1822,7 @@
       },
       {
         "date": "2026-05-11",
-        "value": 711.7653198242188
+        "value": 711.7652587890625
       },
       {
         "date": "2026-05-12",
@@ -1851,7 +1838,7 @@
       },
       {
         "date": "2026-05-15",
-        "value": 707.4146118164062
+        "value": 707.4146728515625
       },
       {
         "date": "2026-05-18",
@@ -1863,7 +1850,7 @@
       },
       {
         "date": "2026-05-20",
-        "value": 711.6256103515625
+        "value": 711.6256713867188
       },
       {
         "date": "2026-05-21",
@@ -1875,15 +1862,15 @@
       },
       {
         "date": "2026-05-26",
-        "value": 728.718994140625
+        "value": 728.7190551757812
       },
       {
         "date": "2026-05-27",
-        "value": 727.8907470703125
+        "value": 727.8908081054688
       },
       {
         "date": "2026-05-28",
-        "value": 734.0276489257812
+        "value": 734.027587890625
       },
       {
         "date": "2026-05-29",
@@ -1891,7 +1878,7 @@
       },
       {
         "date": "2026-06-01",
-        "value": 741.15234375
+        "value": 741.1524047851562
       },
       {
         "date": "2026-06-02",
@@ -1907,15 +1894,15 @@
       },
       {
         "date": "2026-06-05",
-        "value": 703.5528564453125
+        "value": 703.5529174804688
       },
       {
         "date": "2026-06-08",
-        "value": 714.5394287109375
+        "value": 714.5393676757812
       },
       {
         "date": "2026-06-09",
-        "value": 706.3170166015625
+        "value": 706.3169555664062
       },
       {
         "date": "2026-06-10",
@@ -1923,11 +1910,11 @@
       },
       {
         "date": "2026-06-11",
-        "value": 715.587158203125
+        "value": 715.5870971679688
       },
       {
         "date": "2026-06-12",
-        "value": 719.7981567382812
+        "value": 719.798095703125
       },
       {
         "date": "2026-06-15",
@@ -1939,7 +1926,7 @@
       },
       {
         "date": "2026-06-17",
-        "value": 720.9656372070312
+        "value": 720.965576171875
       },
       {
         "date": "2026-06-18",
@@ -2408,17 +2395,9 @@
       {
         "date": "2026-12-03",
         "value": 672.1599731445312
-      },
-      {
-        "date": "2026-12-04",
-        "value": 655.8900146484375
       }
     ],
     "Small Caps": [
-      {
-        "date": "2026-04-28",
-        "value": 272.54833984375
-      },
       {
         "date": "2026-04-29",
         "value": 270.7274169921875
@@ -3026,24 +3005,16 @@
       {
         "date": "2026-12-03",
         "value": 276.7099914550781
-      },
-      {
-        "date": "2026-12-04",
-        "value": 276.4200134277344
       }
     ],
     "Value Stocks": [
       {
-        "date": "2026-04-28",
-        "value": 201.56871032714844
-      },
-      {
         "date": "2026-04-29",
-        "value": 201.65785217285156
+        "value": 201.6578369140625
       },
       {
         "date": "2026-04-30",
-        "value": 204.8175811767578
+        "value": 204.81756591796875
       },
       {
         "date": "2026-05-01",
@@ -3067,7 +3038,7 @@
       },
       {
         "date": "2026-05-08",
-        "value": 205.07508850097656
+        "value": 205.07510375976562
       },
       {
         "date": "2026-05-11",
@@ -3075,15 +3046,15 @@
       },
       {
         "date": "2026-05-12",
-        "value": 206.53115844726562
+        "value": 206.53114318847656
       },
       {
         "date": "2026-05-13",
-        "value": 206.39248657226562
+        "value": 206.39247131347656
       },
       {
         "date": "2026-05-14",
-        "value": 207.0264129638672
+        "value": 207.02639770507812
       },
       {
         "date": "2026-05-15",
@@ -3095,7 +3066,7 @@
       },
       {
         "date": "2026-05-19",
-        "value": 205.11471557617188
+        "value": 205.11473083496094
       },
       {
         "date": "2026-05-20",
@@ -3119,7 +3090,7 @@
       },
       {
         "date": "2026-05-28",
-        "value": 209.63145446777344
+        "value": 209.63143920898438
       },
       {
         "date": "2026-05-29",
@@ -3151,11 +3122,11 @@
       },
       {
         "date": "2026-06-09",
-        "value": 211.6619873046875
+        "value": 211.66200256347656
       },
       {
         "date": "2026-06-10",
-        "value": 209.5323944091797
+        "value": 209.53237915039062
       },
       {
         "date": "2026-06-11",
@@ -3644,17 +3615,9 @@
       {
         "date": "2026-12-03",
         "value": 225.4499969482422
-      },
-      {
-        "date": "2026-12-04",
-        "value": 225.5
       }
     ],
     "High Dividend Stocks": [
-      {
-        "date": "2026-04-28",
-        "value": 152.4925994873047
-      },
       {
         "date": "2026-04-29",
         "value": 152.70016479492188
@@ -3673,11 +3636,11 @@
       },
       {
         "date": "2026-05-05",
-        "value": 154.50885009765625
+        "value": 154.5088348388672
       },
       {
         "date": "2026-05-06",
-        "value": 155.1216278076172
+        "value": 155.12161254882812
       },
       {
         "date": "2026-05-07",
@@ -3689,7 +3652,7 @@
       },
       {
         "date": "2026-05-11",
-        "value": 153.99490356445312
+        "value": 153.99488830566406
       },
       {
         "date": "2026-05-12",
@@ -3701,7 +3664,7 @@
       },
       {
         "date": "2026-05-14",
-        "value": 155.40823364257812
+        "value": 155.4082489013672
       },
       {
         "date": "2026-05-15",
@@ -3729,7 +3692,7 @@
       },
       {
         "date": "2026-05-26",
-        "value": 156.83145141601562
+        "value": 156.8314666748047
       },
       {
         "date": "2026-05-27",
@@ -3749,7 +3712,7 @@
       },
       {
         "date": "2026-06-02",
-        "value": 159.29246520996094
+        "value": 159.29244995117188
       },
       {
         "date": "2026-06-03",
@@ -3757,7 +3720,7 @@
       },
       {
         "date": "2026-06-04",
-        "value": 158.53143310546875
+        "value": 158.5314178466797
       },
       {
         "date": "2026-06-05",
@@ -3769,7 +3732,7 @@
       },
       {
         "date": "2026-06-09",
-        "value": 156.98959350585938
+        "value": 156.98960876464844
       },
       {
         "date": "2026-06-10",
@@ -3781,7 +3744,7 @@
       },
       {
         "date": "2026-06-12",
-        "value": 158.46224975585938
+        "value": 158.4622344970703
       },
       {
         "date": "2026-06-15",
@@ -3789,11 +3752,11 @@
       },
       {
         "date": "2026-06-16",
-        "value": 158.55120849609375
+        "value": 158.5511932373047
       },
       {
         "date": "2026-06-17",
-        "value": 157.22682189941406
+        "value": 157.226806640625
       },
       {
         "date": "2026-06-18",
@@ -4262,32 +4225,24 @@
       {
         "date": "2026-12-03",
         "value": 162.3000030517578
-      },
-      {
-        "date": "2026-12-04",
-        "value": 161.4674072265625
       }
     ],
     "High-Yield Bonds": [
       {
-        "date": "2026-04-28",
-        "value": 77.64266204833984
-      },
-      {
         "date": "2026-04-29",
-        "value": 77.38191223144531
+        "value": 77.38191986083984
       },
       {
         "date": "2026-04-30",
-        "value": 77.62335205078125
+        "value": 77.62334442138672
       },
       {
         "date": "2026-05-01",
-        "value": 77.71945190429688
+        "value": 77.71944427490234
       },
       {
         "date": "2026-05-04",
-        "value": 77.46704864501953
+        "value": 77.46705627441406
       },
       {
         "date": "2026-05-05",
@@ -4295,15 +4250,15 @@
       },
       {
         "date": "2026-05-06",
-        "value": 77.8165283203125
+        "value": 77.81652069091797
       },
       {
         "date": "2026-05-07",
-        "value": 77.52530670166016
+        "value": 77.52531433105469
       },
       {
         "date": "2026-05-08",
-        "value": 77.79711151123047
+        "value": 77.797119140625
       },
       {
         "date": "2026-05-11",
@@ -4311,7 +4266,7 @@
       },
       {
         "date": "2026-05-12",
-        "value": 77.53501892089844
+        "value": 77.53500366210938
       },
       {
         "date": "2026-05-13",
@@ -4327,19 +4282,19 @@
       },
       {
         "date": "2026-05-18",
-        "value": 77.21466064453125
+        "value": 77.21465301513672
       },
       {
         "date": "2026-05-19",
-        "value": 77.03020477294922
+        "value": 77.03021240234375
       },
       {
         "date": "2026-05-20",
-        "value": 77.52530670166016
+        "value": 77.52531433105469
       },
       {
         "date": "2026-05-21",
-        "value": 77.56414031982422
+        "value": 77.56413269042969
       },
       {
         "date": "2026-05-22",
@@ -4347,23 +4302,23 @@
       },
       {
         "date": "2026-05-26",
-        "value": 77.83595275878906
+        "value": 77.8359375
       },
       {
         "date": "2026-05-27",
-        "value": 77.78739166259766
+        "value": 77.78739929199219
       },
       {
         "date": "2026-05-28",
-        "value": 77.88449096679688
+        "value": 77.88448333740234
       },
       {
         "date": "2026-05-29",
-        "value": 77.96214294433594
+        "value": 77.96215057373047
       },
       {
         "date": "2026-06-01",
-        "value": 77.9026107788086
+        "value": 77.90261840820312
       },
       {
         "date": "2026-06-02",
@@ -4371,11 +4326,11 @@
       },
       {
         "date": "2026-06-03",
-        "value": 77.74650573730469
+        "value": 77.74651336669922
       },
       {
         "date": "2026-06-04",
-        "value": 77.89286041259766
+        "value": 77.89286804199219
       },
       {
         "date": "2026-06-05",
@@ -4383,11 +4338,11 @@
       },
       {
         "date": "2026-06-08",
-        "value": 77.60990905761719
+        "value": 77.60990142822266
       },
       {
         "date": "2026-06-09",
-        "value": 77.68797302246094
+        "value": 77.6879653930664
       },
       {
         "date": "2026-06-10",
@@ -4403,7 +4358,7 @@
       },
       {
         "date": "2026-06-15",
-        "value": 78.09777069091797
+        "value": 78.09776306152344
       },
       {
         "date": "2026-06-16",
@@ -4411,11 +4366,11 @@
       },
       {
         "date": "2026-06-17",
-        "value": 77.79529571533203
+        "value": 77.79530334472656
       },
       {
         "date": "2026-06-18",
-        "value": 78.0685043334961
+        "value": 78.06849670410156
       },
       {
         "date": "2026-06-22",
@@ -4423,7 +4378,7 @@
       },
       {
         "date": "2026-06-23",
-        "value": 77.93189239501953
+        "value": 77.93190002441406
       },
       {
         "date": "2026-06-24",
@@ -4435,11 +4390,11 @@
       },
       {
         "date": "2026-06-26",
-        "value": 77.89286041259766
+        "value": 77.89286804199219
       },
       {
         "date": "2026-06-29",
-        "value": 78.0685043334961
+        "value": 78.06849670410156
       },
       {
         "date": "2026-06-30",
@@ -4447,7 +4402,7 @@
       },
       {
         "date": "2026-07-01",
-        "value": 78.0186767578125
+        "value": 78.01868438720703
       },
       {
         "date": "2026-07-02",
@@ -4459,7 +4414,7 @@
       },
       {
         "date": "2026-07-07",
-        "value": 78.1853256225586
+        "value": 78.18534088134766
       },
       {
         "date": "2026-07-08",
@@ -4467,7 +4422,7 @@
       },
       {
         "date": "2026-07-09",
-        "value": 78.17552185058594
+        "value": 78.17552947998047
       },
       {
         "date": "2026-07-10",
@@ -4483,15 +4438,15 @@
       },
       {
         "date": "2026-07-15",
-        "value": 78.23434448242188
+        "value": 78.23433685302734
       },
       {
         "date": "2026-07-16",
-        "value": 78.22453308105469
+        "value": 78.22454071044922
       },
       {
         "date": "2026-07-17",
-        "value": 78.07750701904297
+        "value": 78.07749938964844
       },
       {
         "date": "2026-07-20",
@@ -4499,7 +4454,7 @@
       },
       {
         "date": "2026-07-21",
-        "value": 78.07750701904297
+        "value": 78.07749938964844
       },
       {
         "date": "2026-07-22",
@@ -4507,11 +4462,11 @@
       },
       {
         "date": "2026-07-23",
-        "value": 77.6657943725586
+        "value": 77.66578674316406
       },
       {
         "date": "2026-07-24",
-        "value": 77.6657943725586
+        "value": 77.66578674316406
       },
       {
         "date": "2026-07-27",
@@ -4519,7 +4474,7 @@
       },
       {
         "date": "2026-07-28",
-        "value": 77.85204315185547
+        "value": 77.85203552246094
       },
       {
         "date": "2026-07-29",
@@ -4535,15 +4490,15 @@
       },
       {
         "date": "2026-08-03",
-        "value": 78.12165069580078
+        "value": 78.12164306640625
       },
       {
         "date": "2026-08-04",
-        "value": 78.3580551147461
+        "value": 78.35806274414062
       },
       {
         "date": "2026-08-05",
-        "value": 78.32850646972656
+        "value": 78.32849884033203
       },
       {
         "date": "2026-08-06",
@@ -4551,7 +4506,7 @@
       },
       {
         "date": "2026-08-07",
-        "value": 78.41716003417969
+        "value": 78.41715240478516
       },
       {
         "date": "2026-08-10",
@@ -4563,11 +4518,11 @@
       },
       {
         "date": "2026-08-12",
-        "value": 78.41716003417969
+        "value": 78.41715240478516
       },
       {
         "date": "2026-08-13",
-        "value": 78.59446716308594
+        "value": 78.5944595336914
       },
       {
         "date": "2026-08-14",
@@ -4575,7 +4530,7 @@
       },
       {
         "date": "2026-08-17",
-        "value": 78.41716003417969
+        "value": 78.41715240478516
       },
       {
         "date": "2026-08-18",
@@ -4587,15 +4542,15 @@
       },
       {
         "date": "2026-08-20",
-        "value": 78.3678970336914
+        "value": 78.36790466308594
       },
       {
         "date": "2026-08-21",
-        "value": 78.41716003417969
+        "value": 78.41715240478516
       },
       {
         "date": "2026-08-24",
-        "value": 78.50580596923828
+        "value": 78.50579833984375
       },
       {
         "date": "2026-08-25",
@@ -4880,32 +4835,24 @@
       {
         "date": "2026-12-03",
         "value": 76.33000183105469
-      },
-      {
-        "date": "2026-12-04",
-        "value": 76.38999938964844
       }
     ],
     "Investment-Grade Bonds": [
       {
-        "date": "2026-04-28",
-        "value": 106.33555603027344
-      },
-      {
         "date": "2026-04-29",
-        "value": 105.74234008789062
+        "value": 105.7423324584961
       },
       {
         "date": "2026-04-30",
-        "value": 105.85902404785156
+        "value": 105.8590316772461
       },
       {
         "date": "2026-05-01",
-        "value": 106.02989196777344
+        "value": 106.02989959716797
       },
       {
         "date": "2026-05-04",
-        "value": 105.68816375732422
+        "value": 105.68817138671875
       },
       {
         "date": "2026-05-05",
@@ -4913,7 +4860,7 @@
       },
       {
         "date": "2026-05-06",
-        "value": 106.6059341430664
+        "value": 106.60592651367188
       },
       {
         "date": "2026-05-07",
@@ -4921,39 +4868,39 @@
       },
       {
         "date": "2026-05-08",
-        "value": 106.61568450927734
+        "value": 106.61569213867188
       },
       {
         "date": "2026-05-11",
-        "value": 106.35208129882812
+        "value": 106.35208892822266
       },
       {
         "date": "2026-05-12",
-        "value": 105.9908218383789
+        "value": 105.99082946777344
       },
       {
         "date": "2026-05-13",
-        "value": 106.04943084716797
+        "value": 106.04942321777344
       },
       {
         "date": "2026-05-14",
-        "value": 105.9810791015625
+        "value": 105.98107147216797
       },
       {
         "date": "2026-05-15",
-        "value": 105.3073959350586
+        "value": 105.30740356445312
       },
       {
         "date": "2026-05-18",
-        "value": 105.11213684082031
+        "value": 105.11214447021484
       },
       {
         "date": "2026-05-19",
-        "value": 104.58492279052734
+        "value": 104.58491516113281
       },
       {
         "date": "2026-05-20",
-        "value": 105.39527893066406
+        "value": 105.39527130126953
       },
       {
         "date": "2026-05-21",
@@ -4961,15 +4908,15 @@
       },
       {
         "date": "2026-05-22",
-        "value": 105.80532836914062
+        "value": 105.80533599853516
       },
       {
         "date": "2026-05-26",
-        "value": 106.20561981201172
+        "value": 106.20562744140625
       },
       {
         "date": "2026-05-27",
-        "value": 106.35208129882812
+        "value": 106.35208892822266
       },
       {
         "date": "2026-05-28",
@@ -4977,19 +4924,19 @@
       },
       {
         "date": "2026-05-29",
-        "value": 106.77191162109375
+        "value": 106.77190399169922
       },
       {
         "date": "2026-06-01",
-        "value": 106.75524139404297
+        "value": 106.7552490234375
       },
       {
         "date": "2026-06-02",
-        "value": 106.74544525146484
+        "value": 106.74543762207031
       },
       {
         "date": "2026-06-03",
-        "value": 106.4514389038086
+        "value": 106.45143127441406
       },
       {
         "date": "2026-06-04",
@@ -4997,19 +4944,19 @@
       },
       {
         "date": "2026-06-05",
-        "value": 106.01041412353516
+        "value": 106.01042175292969
       },
       {
         "date": "2026-06-08",
-        "value": 105.9026107788086
+        "value": 105.90260314941406
       },
       {
         "date": "2026-06-09",
-        "value": 106.2456283569336
+        "value": 106.24562072753906
       },
       {
         "date": "2026-06-10",
-        "value": 106.00062561035156
+        "value": 106.00061798095703
       },
       {
         "date": "2026-06-11",
@@ -5017,15 +4964,15 @@
       },
       {
         "date": "2026-06-12",
-        "value": 106.83364868164062
+        "value": 106.8336410522461
       },
       {
         "date": "2026-06-15",
-        "value": 106.81404876708984
+        "value": 106.81404113769531
       },
       {
         "date": "2026-06-16",
-        "value": 106.94145965576172
+        "value": 106.94145202636719
       },
       {
         "date": "2026-06-17",
@@ -5041,11 +4988,11 @@
       },
       {
         "date": "2026-06-23",
-        "value": 106.73563385009766
+        "value": 106.73564147949219
       },
       {
         "date": "2026-06-24",
-        "value": 107.22566223144531
+        "value": 107.22565460205078
       },
       {
         "date": "2026-06-25",
@@ -5057,7 +5004,7 @@
       },
       {
         "date": "2026-06-29",
-        "value": 107.5098648071289
+        "value": 107.50987243652344
       },
       {
         "date": "2026-06-30",
@@ -5077,7 +5024,7 @@
       },
       {
         "date": "2026-07-07",
-        "value": 106.0977783203125
+        "value": 106.09778594970703
       },
       {
         "date": "2026-07-08",
@@ -5089,15 +5036,15 @@
       },
       {
         "date": "2026-07-10",
-        "value": 105.68473052978516
+        "value": 105.68472290039062
       },
       {
         "date": "2026-07-13",
-        "value": 105.19298553466797
+        "value": 105.1929931640625
       },
       {
         "date": "2026-07-14",
-        "value": 105.4388656616211
+        "value": 105.43885803222656
       },
       {
         "date": "2026-07-15",
@@ -5105,11 +5052,11 @@
       },
       {
         "date": "2026-07-16",
-        "value": 105.72406768798828
+        "value": 105.72406005859375
       },
       {
         "date": "2026-07-17",
-        "value": 105.78307342529297
+        "value": 105.7830810546875
       },
       {
         "date": "2026-07-20",
@@ -5117,7 +5064,7 @@
       },
       {
         "date": "2026-07-21",
-        "value": 105.08480072021484
+        "value": 105.08480834960938
       },
       {
         "date": "2026-07-22",
@@ -5129,7 +5076,7 @@
       },
       {
         "date": "2026-07-24",
-        "value": 104.47505950927734
+        "value": 104.47505187988281
       },
       {
         "date": "2026-07-27",
@@ -5137,11 +5084,11 @@
       },
       {
         "date": "2026-07-28",
-        "value": 105.06514739990234
+        "value": 105.06513977050781
       },
       {
         "date": "2026-07-29",
-        "value": 104.4652099609375
+        "value": 104.46521759033203
       },
       {
         "date": "2026-07-30",
@@ -5149,7 +5096,7 @@
       },
       {
         "date": "2026-07-31",
-        "value": 104.4947280883789
+        "value": 104.49472045898438
       },
       {
         "date": "2026-08-03",
@@ -5205,11 +5152,11 @@
       },
       {
         "date": "2026-08-20",
-        "value": 104.75942993164062
+        "value": 104.75943756103516
       },
       {
         "date": "2026-08-21",
-        "value": 104.62115478515625
+        "value": 104.62114715576172
       },
       {
         "date": "2026-08-24",
@@ -5217,7 +5164,7 @@
       },
       {
         "date": "2026-08-25",
-        "value": 105.54962921142578
+        "value": 105.54962158203125
       },
       {
         "date": "2026-08-26",
@@ -5225,7 +5172,7 @@
       },
       {
         "date": "2026-08-27",
-        "value": 105.42122650146484
+        "value": 105.42121887207031
       },
       {
         "date": "2026-08-28",
@@ -5498,20 +5445,12 @@
       {
         "date": "2026-12-03",
         "value": 102.97000122070312
-      },
-      {
-        "date": "2026-12-04",
-        "value": 103.32009887695312
       }
     ],
     "Short Treasuries / T-Bills": [
       {
-        "date": "2026-04-28",
-        "value": 89.71698760986328
-      },
-      {
         "date": "2026-04-29",
-        "value": 89.71698760986328
+        "value": 89.71699523925781
       },
       {
         "date": "2026-04-30",
@@ -5523,7 +5462,7 @@
       },
       {
         "date": "2026-05-04",
-        "value": 89.77587127685547
+        "value": 89.77588653564453
       },
       {
         "date": "2026-05-05",
@@ -5531,7 +5470,7 @@
       },
       {
         "date": "2026-05-06",
-        "value": 89.77587127685547
+        "value": 89.77588653564453
       },
       {
         "date": "2026-05-07",
@@ -5539,7 +5478,7 @@
       },
       {
         "date": "2026-05-08",
-        "value": 89.81515502929688
+        "value": 89.8151626586914
       },
       {
         "date": "2026-05-11",
@@ -5547,15 +5486,15 @@
       },
       {
         "date": "2026-05-12",
-        "value": 89.84461212158203
+        "value": 89.84461975097656
       },
       {
         "date": "2026-05-13",
-        "value": 89.84461212158203
+        "value": 89.84461975097656
       },
       {
         "date": "2026-05-14",
-        "value": 89.86427307128906
+        "value": 89.86426544189453
       },
       {
         "date": "2026-05-15",
@@ -5567,23 +5506,23 @@
       },
       {
         "date": "2026-05-19",
-        "value": 89.90354919433594
+        "value": 89.9035415649414
       },
       {
         "date": "2026-05-20",
-        "value": 89.92317199707031
+        "value": 89.92317962646484
       },
       {
         "date": "2026-05-21",
-        "value": 89.92317199707031
+        "value": 89.92317962646484
       },
       {
         "date": "2026-05-22",
-        "value": 89.94281768798828
+        "value": 89.94282531738281
       },
       {
         "date": "2026-05-26",
-        "value": 89.96247100830078
+        "value": 89.96246337890625
       },
       {
         "date": "2026-05-27",
@@ -5595,7 +5534,7 @@
       },
       {
         "date": "2026-05-29",
-        "value": 90.01156616210938
+        "value": 90.0115737915039
       },
       {
         "date": "2026-06-01",
@@ -5603,7 +5542,7 @@
       },
       {
         "date": "2026-06-02",
-        "value": 90.01057434082031
+        "value": 90.01058197021484
       },
       {
         "date": "2026-06-03",
@@ -5619,15 +5558,15 @@
       },
       {
         "date": "2026-06-08",
-        "value": 90.07951354980469
+        "value": 90.07952117919922
       },
       {
         "date": "2026-06-09",
-        "value": 90.07951354980469
+        "value": 90.07952117919922
       },
       {
         "date": "2026-06-10",
-        "value": 90.08937072753906
+        "value": 90.0893783569336
       },
       {
         "date": "2026-06-11",
@@ -5651,15 +5590,15 @@
       },
       {
         "date": "2026-06-18",
-        "value": 90.18785858154297
+        "value": 90.1878662109375
       },
       {
         "date": "2026-06-22",
-        "value": 90.18785858154297
+        "value": 90.1878662109375
       },
       {
         "date": "2026-06-23",
-        "value": 90.19771575927734
+        "value": 90.19770812988281
       },
       {
         "date": "2026-06-24",
@@ -5667,7 +5606,7 @@
       },
       {
         "date": "2026-06-25",
-        "value": 90.2174072265625
+        "value": 90.21741485595703
       },
       {
         "date": "2026-06-26",
@@ -5695,11 +5634,11 @@
       },
       {
         "date": "2026-07-07",
-        "value": 90.33385467529297
+        "value": 90.33384704589844
       },
       {
         "date": "2026-07-08",
-        "value": 90.33385467529297
+        "value": 90.33384704589844
       },
       {
         "date": "2026-07-09",
@@ -5723,7 +5662,7 @@
       },
       {
         "date": "2026-07-16",
-        "value": 90.41287994384766
+        "value": 90.41287231445312
       },
       {
         "date": "2026-07-17",
@@ -5731,11 +5670,11 @@
       },
       {
         "date": "2026-07-20",
-        "value": 90.44251251220703
+        "value": 90.4425048828125
       },
       {
         "date": "2026-07-21",
-        "value": 90.44251251220703
+        "value": 90.4425048828125
       },
       {
         "date": "2026-07-22",
@@ -5747,11 +5686,11 @@
       },
       {
         "date": "2026-07-24",
-        "value": 90.49190521240234
+        "value": 90.49189758300781
       },
       {
         "date": "2026-07-27",
-        "value": 90.50178527832031
+        "value": 90.50177764892578
       },
       {
         "date": "2026-07-28",
@@ -5767,7 +5706,7 @@
       },
       {
         "date": "2026-07-31",
-        "value": 90.56105041503906
+        "value": 90.5610580444336
       },
       {
         "date": "2026-08-03",
@@ -5779,7 +5718,7 @@
       },
       {
         "date": "2026-08-05",
-        "value": 90.5838394165039
+        "value": 90.58383178710938
       },
       {
         "date": "2026-08-06",
@@ -5795,15 +5734,15 @@
       },
       {
         "date": "2026-08-11",
-        "value": 90.64327239990234
+        "value": 90.64328002929688
       },
       {
         "date": "2026-08-12",
-        "value": 90.66310119628906
+        "value": 90.66309356689453
       },
       {
         "date": "2026-08-13",
-        "value": 90.66310119628906
+        "value": 90.66309356689453
       },
       {
         "date": "2026-08-14",
@@ -5811,23 +5750,23 @@
       },
       {
         "date": "2026-08-17",
-        "value": 90.70272827148438
+        "value": 90.70272064208984
       },
       {
         "date": "2026-08-18",
-        "value": 90.71263122558594
+        "value": 90.7126235961914
       },
       {
         "date": "2026-08-19",
-        "value": 90.7225341796875
+        "value": 90.72254180908203
       },
       {
         "date": "2026-08-20",
-        "value": 90.7225341796875
+        "value": 90.72254180908203
       },
       {
         "date": "2026-08-21",
-        "value": 90.75225830078125
+        "value": 90.75225067138672
       },
       {
         "date": "2026-08-24",
@@ -5839,15 +5778,15 @@
       },
       {
         "date": "2026-08-26",
-        "value": 90.781982421875
+        "value": 90.78197479248047
       },
       {
         "date": "2026-08-27",
-        "value": 90.781982421875
+        "value": 90.78197479248047
       },
       {
         "date": "2026-08-28",
-        "value": 90.80179595947266
+        "value": 90.80180358886719
       },
       {
         "date": "2026-08-31",
@@ -5883,11 +5822,11 @@
       },
       {
         "date": "2026-09-11",
-        "value": 90.93096160888672
+        "value": 90.93095397949219
       },
       {
         "date": "2026-09-14",
-        "value": 90.93096160888672
+        "value": 90.93095397949219
       },
       {
         "date": "2026-09-15",
@@ -5903,15 +5842,15 @@
       },
       {
         "date": "2026-09-18",
-        "value": 90.98065185546875
+        "value": 90.98064422607422
       },
       {
         "date": "2026-09-21",
-        "value": 91.00051879882812
+        "value": 91.00052642822266
       },
       {
         "date": "2026-09-22",
-        "value": 91.00051879882812
+        "value": 91.00052642822266
       },
       {
         "date": "2026-09-23",
@@ -5919,7 +5858,7 @@
       },
       {
         "date": "2026-09-24",
-        "value": 91.01046752929688
+        "value": 91.01045989990234
       },
       {
         "date": "2026-09-25",
@@ -5927,11 +5866,11 @@
       },
       {
         "date": "2026-09-28",
-        "value": 91.06015014648438
+        "value": 91.06014251708984
       },
       {
         "date": "2026-09-29",
-        "value": 91.08002471923828
+        "value": 91.08003234863281
       },
       {
         "date": "2026-09-30",
@@ -6116,32 +6055,24 @@
       {
         "date": "2026-12-03",
         "value": 91.41000366210938
-      },
-      {
-        "date": "2026-12-04",
-        "value": 91.43769836425781
       }
     ],
     "Long Treasuries": [
       {
-        "date": "2026-04-28",
-        "value": 84.03878021240234
-      },
-      {
         "date": "2026-04-29",
-        "value": 83.3868637084961
+        "value": 83.38684844970703
       },
       {
         "date": "2026-04-30",
-        "value": 83.30902099609375
+        "value": 83.30902862548828
       },
       {
         "date": "2026-05-01",
-        "value": 83.60688018798828
+        "value": 83.60688781738281
       },
       {
         "date": "2026-05-04",
-        "value": 82.97209167480469
+        "value": 82.97209930419922
       },
       {
         "date": "2026-05-05",
@@ -6149,23 +6080,23 @@
       },
       {
         "date": "2026-05-06",
-        "value": 84.0658950805664
+        "value": 84.06588745117188
       },
       {
         "date": "2026-05-07",
-        "value": 83.64594268798828
+        "value": 83.64595794677734
       },
       {
         "date": "2026-05-08",
-        "value": 84.0658950805664
+        "value": 84.06588745117188
       },
       {
         "date": "2026-05-11",
-        "value": 83.55805969238281
+        "value": 83.55805206298828
       },
       {
         "date": "2026-05-12",
-        "value": 83.00139617919922
+        "value": 83.00138092041016
       },
       {
         "date": "2026-05-13",
@@ -6177,7 +6108,7 @@
       },
       {
         "date": "2026-05-15",
-        "value": 81.70250701904297
+        "value": 81.7025146484375
       },
       {
         "date": "2026-05-18",
@@ -6185,11 +6116,11 @@
       },
       {
         "date": "2026-05-19",
-        "value": 81.07747650146484
+        "value": 81.07748413085938
       },
       {
         "date": "2026-05-20",
-        "value": 81.9466552734375
+        "value": 81.94667053222656
       },
       {
         "date": "2026-05-21",
@@ -6205,19 +6136,19 @@
       },
       {
         "date": "2026-05-27",
-        "value": 83.30414581298828
+        "value": 83.30413818359375
       },
       {
         "date": "2026-05-28",
-        "value": 83.73384094238281
+        "value": 83.73383331298828
       },
       {
         "date": "2026-05-29",
-        "value": 83.75337982177734
+        "value": 83.75338745117188
       },
       {
         "date": "2026-06-01",
-        "value": 83.79847717285156
+        "value": 83.7984848022461
       },
       {
         "date": "2026-06-02",
@@ -6245,11 +6176,11 @@
       },
       {
         "date": "2026-06-10",
-        "value": 83.22000885009766
+        "value": 83.22001647949219
       },
       {
         "date": "2026-06-11",
-        "value": 84.29850769042969
+        "value": 84.29851531982422
       },
       {
         "date": "2026-06-12",
@@ -6261,11 +6192,11 @@
       },
       {
         "date": "2026-06-16",
-        "value": 84.50440216064453
+        "value": 84.50439453125
       },
       {
         "date": "2026-06-17",
-        "value": 84.64166259765625
+        "value": 84.64167022705078
       },
       {
         "date": "2026-06-18",
@@ -6273,11 +6204,11 @@
       },
       {
         "date": "2026-06-22",
-        "value": 84.40635681152344
+        "value": 84.4063491821289
       },
       {
         "date": "2026-06-23",
-        "value": 84.51419067382812
+        "value": 84.51419830322266
       },
       {
         "date": "2026-06-24",
@@ -6289,15 +6220,15 @@
       },
       {
         "date": "2026-06-26",
-        "value": 85.6515121459961
+        "value": 85.65151977539062
       },
       {
         "date": "2026-06-29",
-        "value": 85.73975372314453
+        "value": 85.73976135253906
       },
       {
         "date": "2026-06-30",
-        "value": 84.72989654541016
+        "value": 84.72988891601562
       },
       {
         "date": "2026-07-01",
@@ -6305,23 +6236,23 @@
       },
       {
         "date": "2026-07-02",
-        "value": 84.1473388671875
+        "value": 84.14733123779297
       },
       {
         "date": "2026-07-06",
-        "value": 84.0882797241211
+        "value": 84.08828735351562
       },
       {
         "date": "2026-07-07",
-        "value": 83.20263671875
+        "value": 83.20262908935547
       },
       {
         "date": "2026-07-08",
-        "value": 83.01566314697266
+        "value": 83.01567077636719
       },
       {
         "date": "2026-07-09",
-        "value": 83.14359283447266
+        "value": 83.14358520507812
       },
       {
         "date": "2026-07-10",
@@ -6337,7 +6268,7 @@
       },
       {
         "date": "2026-07-15",
-        "value": 82.8975601196289
+        "value": 82.89757537841797
       },
       {
         "date": "2026-07-16",
@@ -6349,7 +6280,7 @@
       },
       {
         "date": "2026-07-20",
-        "value": 82.55314636230469
+        "value": 82.55315399169922
       },
       {
         "date": "2026-07-21",
@@ -6357,7 +6288,7 @@
       },
       {
         "date": "2026-07-22",
-        "value": 82.11032104492188
+        "value": 82.11031341552734
       },
       {
         "date": "2026-07-23",
@@ -6365,15 +6296,15 @@
       },
       {
         "date": "2026-07-24",
-        "value": 81.92335510253906
+        "value": 81.92334747314453
       },
       {
         "date": "2026-07-27",
-        "value": 82.4153823852539
+        "value": 82.41537475585938
       },
       {
         "date": "2026-07-28",
-        "value": 82.8975601196289
+        "value": 82.89757537841797
       },
       {
         "date": "2026-07-29",
@@ -6381,11 +6312,11 @@
       },
       {
         "date": "2026-07-30",
-        "value": 81.48051452636719
+        "value": 81.48052215576172
       },
       {
         "date": "2026-07-31",
-        "value": 80.93927764892578
+        "value": 80.93928527832031
       },
       {
         "date": "2026-08-03",
@@ -6393,7 +6324,7 @@
       },
       {
         "date": "2026-08-04",
-        "value": 81.82850646972656
+        "value": 81.82849884033203
       },
       {
         "date": "2026-08-05",
@@ -6417,7 +6348,7 @@
       },
       {
         "date": "2026-08-12",
-        "value": 81.12701416015625
+        "value": 81.12700653076172
       },
       {
         "date": "2026-08-13",
@@ -6425,11 +6356,11 @@
       },
       {
         "date": "2026-08-14",
-        "value": 81.0578384399414
+        "value": 81.05785369873047
       },
       {
         "date": "2026-08-17",
-        "value": 80.37611389160156
+        "value": 80.37610626220703
       },
       {
         "date": "2026-08-18",
@@ -6453,7 +6384,7 @@
       },
       {
         "date": "2026-08-25",
-        "value": 82.47073364257812
+        "value": 82.4707260131836
       },
       {
         "date": "2026-08-26",
@@ -6461,11 +6392,11 @@
       },
       {
         "date": "2026-08-27",
-        "value": 82.13480377197266
+        "value": 82.13479614257812
       },
       {
         "date": "2026-08-28",
-        "value": 81.8877944946289
+        "value": 81.88778686523438
       },
       {
         "date": "2026-08-31",
@@ -6477,7 +6408,7 @@
       },
       {
         "date": "2026-09-02",
-        "value": 81.27918243408203
+        "value": 81.27919006347656
       },
       {
         "date": "2026-09-03",
@@ -6489,7 +6420,7 @@
       },
       {
         "date": "2026-09-08",
-        "value": 81.52714538574219
+        "value": 81.52713775634766
       },
       {
         "date": "2026-09-09",
@@ -6505,7 +6436,7 @@
       },
       {
         "date": "2026-09-14",
-        "value": 80.26753234863281
+        "value": 80.26753997802734
       },
       {
         "date": "2026-09-15",
@@ -6513,11 +6444,11 @@
       },
       {
         "date": "2026-09-16",
-        "value": 80.21794891357422
+        "value": 80.21794128417969
       },
       {
         "date": "2026-09-17",
-        "value": 81.1105728149414
+        "value": 81.11058044433594
       },
       {
         "date": "2026-09-18",
@@ -6525,7 +6456,7 @@
       },
       {
         "date": "2026-09-21",
-        "value": 81.13041687011719
+        "value": 81.13042449951172
       },
       {
         "date": "2026-09-22",
@@ -6549,11 +6480,11 @@
       },
       {
         "date": "2026-09-29",
-        "value": 77.58963775634766
+        "value": 77.58964538574219
       },
       {
         "date": "2026-09-30",
-        "value": 77.14332580566406
+        "value": 77.14331817626953
       },
       {
         "date": "2026-10-01",
@@ -6734,17 +6665,9 @@
       {
         "date": "2026-12-03",
         "value": 79.87000274658203
-      },
-      {
-        "date": "2026-12-04",
-        "value": 80.52621459960938
       }
     ],
     "U.S. Dollar": [
-      {
-        "date": "2026-04-28",
-        "value": 27.530000686645508
-      },
       {
         "date": "2026-04-29",
         "value": 27.610000610351562
@@ -7352,17 +7275,9 @@
       {
         "date": "2026-12-03",
         "value": 30.040000915527344
-      },
-      {
-        "date": "2026-12-04",
-        "value": 29.9950008392334
       }
     ],
     "Gold": [
-      {
-        "date": "2026-04-28",
-        "value": 421.9100036621094
-      },
       {
         "date": "2026-04-29",
         "value": 417.4100036621094
@@ -7970,17 +7885,9 @@
       {
         "date": "2026-12-03",
         "value": 342.82000732421875
-      },
-      {
-        "date": "2026-12-04",
-        "value": 344.44000244140625
       }
     ],
     "Silver": [
-      {
-        "date": "2026-04-28",
-        "value": 66.19999694824219
-      },
       {
         "date": "2026-04-29",
         "value": 64.83999633789062
@@ -8588,17 +8495,9 @@
       {
         "date": "2026-12-03",
         "value": 41.529998779296875
-      },
-      {
-        "date": "2026-12-04",
-        "value": 41.61000061035156
       }
     ],
     "Broad Commodities": [
-      {
-        "date": "2026-04-28",
-        "value": 30.34000015258789
-      },
       {
         "date": "2026-04-29",
         "value": 31.079999923706055
@@ -9206,17 +9105,9 @@
       {
         "date": "2026-12-03",
         "value": 29.959999084472656
-      },
-      {
-        "date": "2026-12-04",
-        "value": 29.700000762939453
       }
     ],
     "Oil": [
-      {
-        "date": "2026-04-28",
-        "value": 139.60000610351562
-      },
       {
         "date": "2026-04-29",
         "value": 150.6300048828125
@@ -9824,17 +9715,9 @@
       {
         "date": "2026-12-03",
         "value": 140.17999267578125
-      },
-      {
-        "date": "2026-12-04",
-        "value": 138.3000030517578
       }
     ],
     "REITs": [
-      {
-        "date": "2026-04-28",
-        "value": 93.99903869628906
-      },
       {
         "date": "2026-04-29",
         "value": 93.26199340820312
@@ -10442,24 +10325,16 @@
       {
         "date": "2026-12-03",
         "value": 95.72000122070312
-      },
-      {
-        "date": "2026-12-04",
-        "value": 96.25499725341797
       }
     ],
     "Utilities": [
       {
-        "date": "2026-04-28",
-        "value": 45.621097564697266
-      },
-      {
         "date": "2026-04-29",
-        "value": 45.05884552001953
+        "value": 45.0588493347168
       },
       {
         "date": "2026-04-30",
-        "value": 46.21293640136719
+        "value": 46.21294021606445
       },
       {
         "date": "2026-05-01",
@@ -10491,7 +10366,7 @@
       },
       {
         "date": "2026-05-12",
-        "value": 44.57550811767578
+        "value": 44.57551193237305
       },
       {
         "date": "2026-05-13",
@@ -10503,7 +10378,7 @@
       },
       {
         "date": "2026-05-15",
-        "value": 43.273460388183594
+        "value": 43.27345657348633
       },
       {
         "date": "2026-05-18",
@@ -10515,7 +10390,7 @@
       },
       {
         "date": "2026-05-20",
-        "value": 43.904754638671875
+        "value": 43.90475845336914
       },
       {
         "date": "2026-05-21",
@@ -10523,11 +10398,11 @@
       },
       {
         "date": "2026-05-22",
-        "value": 44.733333587646484
+        "value": 44.73332977294922
       },
       {
         "date": "2026-05-26",
-        "value": 44.71360778808594
+        "value": 44.7136116027832
       },
       {
         "date": "2026-05-27",
@@ -10535,7 +10410,7 @@
       },
       {
         "date": "2026-05-28",
-        "value": 44.023128509521484
+        "value": 44.02312469482422
       },
       {
         "date": "2026-05-29",
@@ -10559,11 +10434,11 @@
       },
       {
         "date": "2026-06-05",
-        "value": 43.74692916870117
+        "value": 43.74693298339844
       },
       {
         "date": "2026-06-08",
-        "value": 42.92822265625
+        "value": 42.928218841552734
       },
       {
         "date": "2026-06-09",
@@ -11060,17 +10935,9 @@
       {
         "date": "2026-12-03",
         "value": 44.650001525878906
-      },
-      {
-        "date": "2026-12-04",
-        "value": 44.38959884643555
       }
     ],
     "Consumer Staples": [
-      {
-        "date": "2026-04-28",
-        "value": 81.96842956542969
-      },
       {
         "date": "2026-04-29",
         "value": 81.8105697631836
@@ -11678,17 +11545,9 @@
       {
         "date": "2026-12-03",
         "value": 91.69999694824219
-      },
-      {
-        "date": "2026-12-04",
-        "value": 92.3949966430664
       }
     ],
     "Financials": [
-      {
-        "date": "2026-04-28",
-        "value": 51.486785888671875
-      },
       {
         "date": "2026-04-29",
         "value": 51.55629348754883
@@ -11711,7 +11570,7 @@
       },
       {
         "date": "2026-05-06",
-        "value": 51.47685623168945
+        "value": 51.47685241699219
       },
       {
         "date": "2026-05-07",
@@ -11719,7 +11578,7 @@
       },
       {
         "date": "2026-05-08",
-        "value": 50.88106155395508
+        "value": 50.88105773925781
       },
       {
         "date": "2026-05-11",
@@ -11731,15 +11590,15 @@
       },
       {
         "date": "2026-05-13",
-        "value": 50.6328125
+        "value": 50.632808685302734
       },
       {
         "date": "2026-05-14",
-        "value": 50.93070602416992
+        "value": 50.93070983886719
       },
       {
         "date": "2026-05-15",
-        "value": 50.742034912109375
+        "value": 50.74203872680664
       },
       {
         "date": "2026-05-18",
@@ -11747,7 +11606,7 @@
       },
       {
         "date": "2026-05-19",
-        "value": 50.742034912109375
+        "value": 50.74203872680664
       },
       {
         "date": "2026-05-20",
@@ -11759,11 +11618,11 @@
       },
       {
         "date": "2026-05-22",
-        "value": 51.576148986816406
+        "value": 51.57615280151367
       },
       {
         "date": "2026-05-26",
-        "value": 51.486785888671875
+        "value": 51.48678207397461
       },
       {
         "date": "2026-05-27",
@@ -11795,11 +11654,11 @@
       },
       {
         "date": "2026-06-05",
-        "value": 51.933631896972656
+        "value": 51.93362808227539
       },
       {
         "date": "2026-06-08",
-        "value": 51.6059455871582
+        "value": 51.60594177246094
       },
       {
         "date": "2026-06-09",
@@ -11811,7 +11670,7 @@
       },
       {
         "date": "2026-06-11",
-        "value": 52.25138854980469
+        "value": 52.25139236450195
       },
       {
         "date": "2026-06-12",
@@ -11823,7 +11682,7 @@
       },
       {
         "date": "2026-06-16",
-        "value": 53.969268798828125
+        "value": 53.96927261352539
       },
       {
         "date": "2026-06-17",
@@ -11831,7 +11690,7 @@
       },
       {
         "date": "2026-06-18",
-        "value": 53.19473648071289
+        "value": 53.194732666015625
       },
       {
         "date": "2026-06-22",
@@ -12296,10 +12155,6 @@
       {
         "date": "2026-12-03",
         "value": 56.599998474121094
-      },
-      {
-        "date": "2026-12-04",
-        "value": 56.39500045776367
       }
     ],
     "Bitcoin": [
@@ -13020,8 +12875,8 @@
         "value": 52760.890625
       },
       {
-        "date": "2026-12-04",
-        "value": 49610.8203125
+        "date": "2026-12-05",
+        "value": 44533.76953125
       }
     ],
     "Crypto ex-BTC": [
@@ -13742,15 +13597,11 @@
         "value": 1610.9549560546875
       },
       {
-        "date": "2026-12-04",
-        "value": 1548.52001953125
+        "date": "2026-12-05",
+        "value": 1392.9599609375
       }
     ],
     "Emerging-Market Stocks": [
-      {
-        "date": "2026-04-28",
-        "value": 62.66428756713867
-      },
       {
         "date": "2026-04-29",
         "value": 62.36583709716797
@@ -14358,24 +14209,16 @@
       {
         "date": "2026-12-03",
         "value": 60.54999923706055
-      },
-      {
-        "date": "2026-12-04",
-        "value": 59.119998931884766
       }
     ],
     "Emerging-Market Bonds": [
       {
-        "date": "2026-04-28",
-        "value": 93.04590606689453
-      },
-      {
         "date": "2026-04-29",
-        "value": 92.60951232910156
+        "value": 92.6095199584961
       },
       {
         "date": "2026-04-30",
-        "value": 92.90045928955078
+        "value": 92.90044403076172
       },
       {
         "date": "2026-05-01",
@@ -14383,11 +14226,11 @@
       },
       {
         "date": "2026-05-04",
-        "value": 92.5985336303711
+        "value": 92.59854125976562
       },
       {
         "date": "2026-05-05",
-        "value": 93.02704620361328
+        "value": 93.02703857421875
       },
       {
         "date": "2026-05-06",
@@ -14399,31 +14242,31 @@
       },
       {
         "date": "2026-05-08",
-        "value": 93.6406021118164
+        "value": 93.64060974121094
       },
       {
         "date": "2026-05-11",
-        "value": 93.46531677246094
+        "value": 93.46529388427734
       },
       {
         "date": "2026-05-12",
-        "value": 93.22183227539062
+        "value": 93.22183990478516
       },
       {
         "date": "2026-05-13",
-        "value": 93.04652404785156
+        "value": 93.0465316772461
       },
       {
         "date": "2026-05-14",
-        "value": 93.04652404785156
+        "value": 93.0465316772461
       },
       {
         "date": "2026-05-15",
-        "value": 92.23819732666016
+        "value": 92.23818969726562
       },
       {
         "date": "2026-05-18",
-        "value": 92.1505355834961
+        "value": 92.15054321289062
       },
       {
         "date": "2026-05-19",
@@ -14431,11 +14274,11 @@
       },
       {
         "date": "2026-05-20",
-        "value": 92.44271850585938
+        "value": 92.44270324707031
       },
       {
         "date": "2026-05-21",
-        "value": 92.5108871459961
+        "value": 92.51087951660156
       },
       {
         "date": "2026-05-22",
@@ -14443,11 +14286,11 @@
       },
       {
         "date": "2026-05-26",
-        "value": 93.14391326904297
+        "value": 93.1439208984375
       },
       {
         "date": "2026-05-27",
-        "value": 93.47503662109375
+        "value": 93.47505950927734
       },
       {
         "date": "2026-05-28",
@@ -14455,23 +14298,23 @@
       },
       {
         "date": "2026-05-29",
-        "value": 93.9133071899414
+        "value": 93.91329956054688
       },
       {
         "date": "2026-06-01",
-        "value": 93.90058135986328
+        "value": 93.90058898925781
       },
       {
         "date": "2026-06-02",
-        "value": 94.14508819580078
+        "value": 94.14510345458984
       },
       {
         "date": "2026-06-03",
-        "value": 93.79299926757812
+        "value": 93.79300689697266
       },
       {
         "date": "2026-06-04",
-        "value": 93.98860931396484
+        "value": 93.98860168457031
       },
       {
         "date": "2026-06-05",
@@ -14483,7 +14326,7 @@
       },
       {
         "date": "2026-06-09",
-        "value": 93.56804656982422
+        "value": 93.56805419921875
       },
       {
         "date": "2026-06-10",
@@ -14495,7 +14338,7 @@
       },
       {
         "date": "2026-06-12",
-        "value": 94.2428970336914
+        "value": 94.24288940429688
       },
       {
         "date": "2026-06-15",
@@ -14503,7 +14346,7 @@
       },
       {
         "date": "2026-06-16",
-        "value": 94.54607391357422
+        "value": 94.54608154296875
       },
       {
         "date": "2026-06-17",
@@ -14519,7 +14362,7 @@
       },
       {
         "date": "2026-06-23",
-        "value": 94.14508819580078
+        "value": 94.14510345458984
       },
       {
         "date": "2026-06-24",
@@ -14539,7 +14382,7 @@
       },
       {
         "date": "2026-06-30",
-        "value": 94.32113647460938
+        "value": 94.3211441040039
       },
       {
         "date": "2026-07-01",
@@ -14547,7 +14390,7 @@
       },
       {
         "date": "2026-07-02",
-        "value": 94.47826385498047
+        "value": 94.478271484375
       },
       {
         "date": "2026-07-06",
@@ -14555,15 +14398,15 @@
       },
       {
         "date": "2026-07-07",
-        "value": 94.2229232788086
+        "value": 94.22293090820312
       },
       {
         "date": "2026-07-08",
-        "value": 94.07560729980469
+        "value": 94.07561492919922
       },
       {
         "date": "2026-07-09",
-        "value": 94.24256896972656
+        "value": 94.24256134033203
       },
       {
         "date": "2026-07-10",
@@ -14575,7 +14418,7 @@
       },
       {
         "date": "2026-07-14",
-        "value": 93.85955047607422
+        "value": 93.85955810546875
       },
       {
         "date": "2026-07-15",
@@ -14591,7 +14434,7 @@
       },
       {
         "date": "2026-07-20",
-        "value": 93.66313171386719
+        "value": 93.66312408447266
       },
       {
         "date": "2026-07-21",
@@ -14599,7 +14442,7 @@
       },
       {
         "date": "2026-07-22",
-        "value": 93.38813781738281
+        "value": 93.38813018798828
       },
       {
         "date": "2026-07-23",
@@ -14615,7 +14458,7 @@
       },
       {
         "date": "2026-07-28",
-        "value": 93.4863510131836
+        "value": 93.48634338378906
       },
       {
         "date": "2026-07-29",
@@ -14627,11 +14470,11 @@
       },
       {
         "date": "2026-07-31",
-        "value": 92.96583557128906
+        "value": 92.9658432006836
       },
       {
         "date": "2026-08-03",
-        "value": 93.46299743652344
+        "value": 93.4629898071289
       },
       {
         "date": "2026-08-04",
@@ -14643,11 +14486,11 @@
       },
       {
         "date": "2026-08-06",
-        "value": 93.6602783203125
+        "value": 93.66027069091797
       },
       {
         "date": "2026-08-07",
-        "value": 93.94633483886719
+        "value": 93.94632720947266
       },
       {
         "date": "2026-08-10",
@@ -14655,23 +14498,23 @@
       },
       {
         "date": "2026-08-11",
-        "value": 93.54190826416016
+        "value": 93.54190063476562
       },
       {
         "date": "2026-08-12",
-        "value": 93.65040588378906
+        "value": 93.6504135131836
       },
       {
         "date": "2026-08-13",
-        "value": 94.06470489501953
+        "value": 94.06471252441406
       },
       {
         "date": "2026-08-14",
-        "value": 93.75891876220703
+        "value": 93.7589111328125
       },
       {
         "date": "2026-08-17",
-        "value": 93.41365814208984
+        "value": 93.41366577148438
       },
       {
         "date": "2026-08-18",
@@ -14679,7 +14522,7 @@
       },
       {
         "date": "2026-08-19",
-        "value": 93.8180923461914
+        "value": 93.81809997558594
       },
       {
         "date": "2026-08-20",
@@ -14699,7 +14542,7 @@
       },
       {
         "date": "2026-08-26",
-        "value": 94.01537322998047
+        "value": 94.015380859375
       },
       {
         "date": "2026-08-27",
@@ -14739,7 +14582,7 @@
       },
       {
         "date": "2026-09-10",
-        "value": 92.54547119140625
+        "value": 92.54547882080078
       },
       {
         "date": "2026-09-11",
@@ -14747,15 +14590,15 @@
       },
       {
         "date": "2026-09-14",
-        "value": 92.35723876953125
+        "value": 92.35723114013672
       },
       {
         "date": "2026-09-15",
-        "value": 92.12935638427734
+        "value": 92.12936401367188
       },
       {
         "date": "2026-09-16",
-        "value": 92.19871520996094
+        "value": 92.1987075805664
       },
       {
         "date": "2026-09-17",
@@ -14763,7 +14606,7 @@
       },
       {
         "date": "2026-09-18",
-        "value": 92.51575469970703
+        "value": 92.5157470703125
       },
       {
         "date": "2026-09-21",
@@ -14775,7 +14618,7 @@
       },
       {
         "date": "2026-09-23",
-        "value": 91.80242156982422
+        "value": 91.80241394042969
       },
       {
         "date": "2026-09-24",
@@ -14791,11 +14634,11 @@
       },
       {
         "date": "2026-09-29",
-        "value": 90.43518829345703
+        "value": 90.4351806640625
       },
       {
         "date": "2026-09-30",
-        "value": 89.99925994873047
+        "value": 89.99925231933594
       },
       {
         "date": "2026-10-01",
@@ -14976,40 +14819,36 @@
       {
         "date": "2026-12-03",
         "value": 89.72000122070312
-      },
-      {
-        "date": "2026-12-04",
-        "value": 90.08000183105469
       }
     ]
   },
   "risk_history": [
     {
-      "date": "2026-06-07",
-      "overall_risk": 34.99,
-      "Liquidity": 30.88,
-      "Credit": 9.58,
-      "Rates": 49.85,
-      "Market / Macro": 49.91,
-      "Inflationary Pressure": 46.95,
-      "FX Stress": 9.69,
-      "Real Yield": 91.8,
+      "date": "2026-06-08",
+      "overall_risk": 33.92,
+      "Liquidity": 30.87,
+      "Credit": 9.83,
+      "Rates": 45.31,
+      "Market / Macro": 48.54,
+      "Inflationary Pressure": 44.71,
+      "FX Stress": 5.14,
+      "Real Yield": 93.3,
       "Fed Balance Sheet": 6.67
     },
     {
-      "date": "2026-06-10",
-      "overall_risk": 28.2,
-      "Liquidity": 16.88,
-      "Credit": 13.24,
-      "Rates": 41.6,
-      "Market / Macro": 45.79,
-      "Inflationary Pressure": 40.83,
-      "FX Stress": 4.03,
-      "Real Yield": 93.2,
+      "date": "2026-06-11",
+      "overall_risk": 27.01,
+      "Liquidity": 18.12,
+      "Credit": 11.65,
+      "Rates": 36.67,
+      "Market / Macro": 43.89,
+      "Inflationary Pressure": 38.44,
+      "FX Stress": 6.55,
+      "Real Yield": 88.5,
       "Fed Balance Sheet": 5.0
     },
     {
-      "date": "2026-06-13",
+      "date": "2026-06-14",
       "overall_risk": 23.5,
       "Liquidity": 21.87,
       "Credit": 5.77,
@@ -15021,79 +14860,79 @@
       "Fed Balance Sheet": 5.0
     },
     {
-      "date": "2026-06-16",
-      "overall_risk": 25.48,
-      "Liquidity": 20.03,
-      "Credit": 6.9,
-      "Rates": 43.29,
-      "Market / Macro": 35.56,
-      "Inflationary Pressure": 42.38,
-      "FX Stress": 0.19,
-      "Real Yield": 86.7,
-      "Fed Balance Sheet": 5.0
+      "date": "2026-06-17",
+      "overall_risk": 25.29,
+      "Liquidity": 19.3,
+      "Credit": 1.49,
+      "Rates": 43.52,
+      "Market / Macro": 39.56,
+      "Inflationary Pressure": 44.11,
+      "FX Stress": 0.35,
+      "Real Yield": 94.0,
+      "Fed Balance Sheet": 4.17
     },
     {
-      "date": "2026-06-19",
-      "overall_risk": 27.21,
+      "date": "2026-06-20",
+      "overall_risk": 26.58,
       "Liquidity": 18.73,
       "Credit": 2.76,
       "Rates": 45.33,
-      "Market / Macro": 45.24,
+      "Market / Macro": 42.98,
       "Inflationary Pressure": 44.8,
       "FX Stress": 6.49,
       "Real Yield": 93.0,
       "Fed Balance Sheet": 4.17
     },
     {
-      "date": "2026-06-22",
-      "overall_risk": 28.31,
-      "Liquidity": 18.25,
-      "Credit": 2.36,
-      "Rates": 47.42,
-      "Market / Macro": 48.84,
-      "Inflationary Pressure": 45.94,
-      "FX Stress": 5.27,
-      "Real Yield": 96.4,
+      "date": "2026-06-23",
+      "overall_risk": 27.67,
+      "Liquidity": 18.91,
+      "Credit": 6.25,
+      "Rates": 44.53,
+      "Market / Macro": 44.61,
+      "Inflationary Pressure": 44.43,
+      "FX Stress": 10.72,
+      "Real Yield": 97.0,
       "Fed Balance Sheet": 4.17
     },
     {
-      "date": "2026-06-25",
-      "overall_risk": 30.0,
-      "Liquidity": 24.13,
-      "Credit": 14.18,
-      "Rates": 46.33,
-      "Market / Macro": 39.51,
-      "Inflationary Pressure": 45.5,
-      "FX Stress": 5.46,
-      "Real Yield": 90.9,
-      "Fed Balance Sheet": 9.17
-    },
-    {
-      "date": "2026-06-28",
-      "overall_risk": 29.74,
+      "date": "2026-06-26",
+      "overall_risk": 29.82,
       "Liquidity": 22.38,
       "Credit": 19.88,
       "Rates": 46.23,
-      "Market / Macro": 36.84,
+      "Market / Macro": 37.1,
       "Inflationary Pressure": 44.16,
       "FX Stress": 4.97,
       "Real Yield": 89.8,
       "Fed Balance Sheet": 9.17
     },
     {
-      "date": "2026-07-01",
-      "overall_risk": 27.86,
-      "Liquidity": 25.31,
-      "Credit": 11.3,
-      "Rates": 43.94,
-      "Market / Macro": 33.77,
-      "Inflationary Pressure": 46.19,
-      "FX Stress": 3.85,
-      "Real Yield": 95.3,
+      "date": "2026-06-29",
+      "overall_risk": 28.09,
+      "Liquidity": 22.73,
+      "Credit": 15.87,
+      "Rates": 48.59,
+      "Market / Macro": 31.99,
+      "Inflationary Pressure": 45.59,
+      "FX Stress": 4.94,
+      "Real Yield": 87.6,
+      "Fed Balance Sheet": 9.17
+    },
+    {
+      "date": "2026-07-02",
+      "overall_risk": 26.16,
+      "Liquidity": 23.48,
+      "Credit": 10.79,
+      "Rates": 43.96,
+      "Market / Macro": 30.41,
+      "Inflationary Pressure": 44.7,
+      "FX Stress": 5.19,
+      "Real Yield": 95.6,
       "Fed Balance Sheet": 10.0
     },
     {
-      "date": "2026-07-04",
+      "date": "2026-07-05",
       "overall_risk": 24.81,
       "Liquidity": 23.48,
       "Credit": 9.82,
@@ -15105,79 +14944,79 @@
       "Fed Balance Sheet": 10.0
     },
     {
-      "date": "2026-07-07",
-      "overall_risk": 27.47,
-      "Liquidity": 21.48,
-      "Credit": 6.89,
-      "Rates": 49.33,
-      "Market / Macro": 37.36,
-      "Inflationary Pressure": 46.78,
-      "FX Stress": 1.05,
+      "date": "2026-07-08",
+      "overall_risk": 24.94,
+      "Liquidity": 11.68,
+      "Credit": 8.98,
+      "Rates": 46.53,
+      "Market / Macro": 41.06,
+      "Inflationary Pressure": 44.01,
+      "FX Stress": 4.14,
       "Real Yield": 97.5,
       "Fed Balance Sheet": 10.0
     },
     {
-      "date": "2026-07-10",
-      "overall_risk": 25.24,
+      "date": "2026-07-11",
+      "overall_risk": 24.4,
       "Liquidity": 11.44,
       "Credit": 9.37,
       "Rates": 44.66,
-      "Market / Macro": 43.22,
+      "Market / Macro": 40.23,
       "Inflationary Pressure": 41.39,
       "FX Stress": 1.87,
       "Real Yield": 97.5,
       "Fed Balance Sheet": 10.0
     },
     {
-      "date": "2026-07-13",
+      "date": "2026-07-14",
       "overall_risk": 26.96,
-      "Liquidity": 13.12,
-      "Credit": 10.28,
-      "Rates": 50.35,
-      "Market / Macro": 43.28,
-      "Inflationary Pressure": 47.14,
-      "FX Stress": 2.52,
-      "Real Yield": 98.2,
+      "Liquidity": 15.2,
+      "Credit": 13.74,
+      "Rates": 39.92,
+      "Market / Macro": 44.12,
+      "Inflationary Pressure": 42.71,
+      "FX Stress": 0.1,
+      "Real Yield": 97.5,
       "Fed Balance Sheet": 10.0
     },
     {
-      "date": "2026-07-16",
-      "overall_risk": 23.9,
-      "Liquidity": 14.64,
-      "Credit": 11.47,
-      "Rates": 39.64,
-      "Market / Macro": 35.68,
-      "Inflationary Pressure": 41.73,
-      "FX Stress": 0.53,
-      "Real Yield": 98.1,
-      "Fed Balance Sheet": 10.0
-    },
-    {
-      "date": "2026-07-19",
-      "overall_risk": 24.33,
+      "date": "2026-07-17",
+      "overall_risk": 24.46,
       "Liquidity": 12.15,
       "Credit": 15.05,
       "Rates": 40.3,
-      "Market / Macro": 37.5,
+      "Market / Macro": 37.97,
       "Inflationary Pressure": 40.97,
       "FX Stress": 2.22,
       "Real Yield": 96.8,
       "Fed Balance Sheet": 10.0
     },
     {
-      "date": "2026-07-22",
-      "overall_risk": 28.85,
-      "Liquidity": 22.74,
-      "Credit": 9.52,
-      "Rates": 52.02,
-      "Market / Macro": 37.28,
-      "Inflationary Pressure": 49.62,
-      "FX Stress": 0.19,
-      "Real Yield": 98.4,
+      "date": "2026-07-20",
+      "overall_risk": 23.54,
+      "Liquidity": 11.45,
+      "Credit": 10.21,
+      "Rates": 41.83,
+      "Market / Macro": 38.17,
+      "Inflationary Pressure": 41.06,
+      "FX Stress": 0.64,
+      "Real Yield": 98.0,
+      "Fed Balance Sheet": 10.0
+    },
+    {
+      "date": "2026-07-23",
+      "overall_risk": 33.72,
+      "Liquidity": 24.86,
+      "Credit": 18.79,
+      "Rates": 54.55,
+      "Market / Macro": 43.87,
+      "Inflationary Pressure": 52.58,
+      "FX Stress": 2.27,
+      "Real Yield": 98.8,
       "Fed Balance Sheet": 11.67
     },
     {
-      "date": "2026-07-25",
+      "date": "2026-07-26",
       "overall_risk": 31.05,
       "Liquidity": 24.47,
       "Credit": 22.1,
@@ -15189,79 +15028,79 @@
       "Fed Balance Sheet": 11.67
     },
     {
-      "date": "2026-07-28",
-      "overall_risk": 28.79,
-      "Liquidity": 25.3,
-      "Credit": 29.18,
-      "Rates": 39.45,
-      "Market / Macro": 26.92,
-      "Inflationary Pressure": 44.47,
-      "FX Stress": 0.09,
-      "Real Yield": 98.2,
-      "Fed Balance Sheet": 11.67
+      "date": "2026-07-29",
+      "overall_risk": 34.38,
+      "Liquidity": 33.37,
+      "Credit": 33.16,
+      "Rates": 42.63,
+      "Market / Macro": 31.86,
+      "Inflationary Pressure": 45.5,
+      "FX Stress": 2.51,
+      "Real Yield": 98.1,
+      "Fed Balance Sheet": 14.17
     },
     {
-      "date": "2026-07-31",
-      "overall_risk": 32.86,
+      "date": "2026-08-01",
+      "overall_risk": 33.36,
       "Liquidity": 34.58,
       "Credit": 26.55,
       "Rates": 42.57,
-      "Market / Macro": 29.6,
+      "Market / Macro": 31.4,
       "Inflationary Pressure": 46.23,
       "FX Stress": 6.74,
       "Real Yield": 99.5,
       "Fed Balance Sheet": 14.17
     },
     {
-      "date": "2026-08-03",
-      "overall_risk": 32.1,
-      "Liquidity": 33.4,
-      "Credit": 17.51,
-      "Rates": 43.21,
-      "Market / Macro": 34.52,
-      "Inflationary Pressure": 45.5,
-      "FX Stress": 15.79,
-      "Real Yield": 98.4,
+      "date": "2026-08-04",
+      "overall_risk": 33.71,
+      "Liquidity": 34.22,
+      "Credit": 13.77,
+      "Rates": 42.22,
+      "Market / Macro": 42.44,
+      "Inflationary Pressure": 44.78,
+      "FX Stress": 8.84,
+      "Real Yield": 97.6,
       "Fed Balance Sheet": 14.17
     },
     {
-      "date": "2026-08-06",
-      "overall_risk": 30.2,
-      "Liquidity": 31.59,
-      "Credit": 11.51,
-      "Rates": 39.68,
-      "Market / Macro": 36.34,
-      "Inflationary Pressure": 43.8,
-      "FX Stress": 1.44,
-      "Real Yield": 98.3,
-      "Fed Balance Sheet": 14.17
-    },
-    {
-      "date": "2026-08-09",
-      "overall_risk": 30.6,
+      "date": "2026-08-07",
+      "overall_risk": 29.77,
       "Liquidity": 29.25,
       "Credit": 11.21,
       "Rates": 46.26,
-      "Market / Macro": 37.24,
+      "Market / Macro": 34.28,
       "Inflationary Pressure": 44.21,
       "FX Stress": 6.84,
       "Real Yield": 97.3,
       "Fed Balance Sheet": 14.17
     },
     {
-      "date": "2026-08-12",
-      "overall_risk": 28.93,
-      "Liquidity": 32.0,
-      "Credit": 13.36,
-      "Rates": 40.8,
-      "Market / Macro": 29.31,
-      "Inflationary Pressure": 41.91,
-      "FX Stress": 0,
-      "Real Yield": 97.8,
+      "date": "2026-08-10",
+      "overall_risk": 30.23,
+      "Liquidity": 29.78,
+      "Credit": 11.2,
+      "Rates": 38.7,
+      "Market / Macro": 39.57,
+      "Inflationary Pressure": 42.18,
+      "FX Stress": 0.07,
+      "Real Yield": 98.2,
+      "Fed Balance Sheet": 14.17
+    },
+    {
+      "date": "2026-08-13",
+      "overall_risk": 30.83,
+      "Liquidity": 32.02,
+      "Credit": 13.35,
+      "Rates": 45.35,
+      "Market / Macro": 33.5,
+      "Inflationary Pressure": 43.25,
+      "FX Stress": 0.4,
+      "Real Yield": 96.8,
       "Fed Balance Sheet": 12.5
     },
     {
-      "date": "2026-08-15",
+      "date": "2026-08-16",
       "overall_risk": 29.59,
       "Liquidity": 32.28,
       "Credit": 12.56,
@@ -15273,79 +15112,79 @@
       "Fed Balance Sheet": 12.5
     },
     {
-      "date": "2026-08-18",
-      "overall_risk": 34.67,
-      "Liquidity": 34.52,
-      "Credit": 24.56,
-      "Rates": 39.42,
-      "Market / Macro": 39.39,
-      "Inflationary Pressure": 42.45,
-      "FX Stress": 0.96,
-      "Real Yield": 97.0,
-      "Fed Balance Sheet": 12.5
+      "date": "2026-08-19",
+      "overall_risk": 32.57,
+      "Liquidity": 35.75,
+      "Credit": 20.51,
+      "Rates": 39.07,
+      "Market / Macro": 33.4,
+      "Inflationary Pressure": 40.51,
+      "FX Stress": 9.37,
+      "Real Yield": 95.8,
+      "Fed Balance Sheet": 18.33
     },
     {
-      "date": "2026-08-21",
-      "overall_risk": 34.99,
+      "date": "2026-08-22",
+      "overall_risk": 36.32,
       "Liquidity": 38.22,
       "Credit": 17.35,
       "Rates": 43.09,
-      "Market / Macro": 38.8,
+      "Market / Macro": 43.57,
       "Inflationary Pressure": 44.45,
       "FX Stress": 4.07,
       "Real Yield": 96.6,
       "Fed Balance Sheet": 18.33
     },
     {
-      "date": "2026-08-24",
-      "overall_risk": 35.08,
-      "Liquidity": 38.62,
-      "Credit": 16.23,
-      "Rates": 40.73,
-      "Market / Macro": 40.77,
-      "Inflationary Pressure": 43.5,
-      "FX Stress": 2.96,
-      "Real Yield": 96.3,
+      "date": "2026-08-25",
+      "overall_risk": 35.64,
+      "Liquidity": 39.12,
+      "Credit": 17.39,
+      "Rates": 40.63,
+      "Market / Macro": 41.35,
+      "Inflationary Pressure": 42.66,
+      "FX Stress": 4.02,
+      "Real Yield": 94.4,
       "Fed Balance Sheet": 18.33
     },
     {
-      "date": "2026-08-27",
-      "overall_risk": 37.57,
-      "Liquidity": 50.54,
-      "Credit": 7.81,
-      "Rates": 38.16,
-      "Market / Macro": 41.81,
-      "Inflationary Pressure": 41.25,
-      "FX Stress": 0.07,
-      "Real Yield": 94.8,
-      "Fed Balance Sheet": 20.83
-    },
-    {
-      "date": "2026-08-30",
-      "overall_risk": 38.78,
+      "date": "2026-08-28",
+      "overall_risk": 39.28,
       "Liquidity": 51.17,
       "Credit": 6.88,
       "Rates": 43.41,
-      "Market / Macro": 42.97,
+      "Market / Macro": 44.79,
       "Inflationary Pressure": 46.56,
       "FX Stress": 2.19,
       "Real Yield": 97.6,
       "Fed Balance Sheet": 20.83
     },
     {
-      "date": "2026-09-02",
-      "overall_risk": 44.04,
-      "Liquidity": 53.3,
-      "Credit": 14.01,
-      "Rates": 53.05,
-      "Market / Macro": 48.41,
-      "Inflationary Pressure": 51.34,
-      "FX Stress": 3.18,
-      "Real Yield": 99.0,
+      "date": "2026-08-31",
+      "overall_risk": 41.06,
+      "Liquidity": 53.67,
+      "Credit": 10.12,
+      "Rates": 45.06,
+      "Market / Macro": 44.68,
+      "Inflationary Pressure": 48.63,
+      "FX Stress": 0,
+      "Real Yield": 98.6,
+      "Fed Balance Sheet": 20.83
+    },
+    {
+      "date": "2026-09-03",
+      "overall_risk": 42.4,
+      "Liquidity": 53.71,
+      "Credit": 13.45,
+      "Rates": 48.22,
+      "Market / Macro": 45.2,
+      "Inflationary Pressure": 48.82,
+      "FX Stress": 14.95,
+      "Real Yield": 97.2,
       "Fed Balance Sheet": 22.5
     },
     {
-      "date": "2026-09-05",
+      "date": "2026-09-06",
       "overall_risk": 41.98,
       "Liquidity": 52.84,
       "Credit": 16.13,
@@ -15357,79 +15196,79 @@
       "Fed Balance Sheet": 22.5
     },
     {
-      "date": "2026-09-08",
-      "overall_risk": 41.68,
-      "Liquidity": 51.95,
-      "Credit": 15.28,
-      "Rates": 41.97,
-      "Market / Macro": 47.19,
-      "Inflationary Pressure": 45.55,
-      "FX Stress": 13.35,
-      "Real Yield": 97.5,
-      "Fed Balance Sheet": 22.5
+      "date": "2026-09-09",
+      "overall_risk": 34.41,
+      "Liquidity": 21.59,
+      "Credit": 18.93,
+      "Rates": 41.5,
+      "Market / Macro": 57.89,
+      "Inflationary Pressure": 45.72,
+      "FX Stress": 12.39,
+      "Real Yield": 99.2,
+      "Fed Balance Sheet": 21.67
     },
     {
-      "date": "2026-09-11",
-      "overall_risk": 35.43,
+      "date": "2026-09-12",
+      "overall_risk": 33.92,
       "Liquidity": 20.32,
       "Credit": 10.97,
       "Rates": 60.03,
-      "Market / Macro": 58.28,
+      "Market / Macro": 52.87,
       "Inflationary Pressure": 54.77,
       "FX Stress": 6.25,
       "Real Yield": 99.9,
       "Fed Balance Sheet": 21.67
     },
     {
-      "date": "2026-09-14",
-      "overall_risk": 34.99,
-      "Liquidity": 20.45,
-      "Credit": 16.67,
-      "Rates": 59.66,
-      "Market / Macro": 52.67,
-      "Inflationary Pressure": 54.97,
-      "FX Stress": 6.55,
-      "Real Yield": 99.8,
+      "date": "2026-09-15",
+      "overall_risk": 35.74,
+      "Liquidity": 22.2,
+      "Credit": 22.18,
+      "Rates": 59.86,
+      "Market / Macro": 49.05,
+      "Inflationary Pressure": 56.22,
+      "FX Stress": 2.94,
+      "Real Yield": 99.9,
       "Fed Balance Sheet": 21.67
     },
     {
-      "date": "2026-09-17",
-      "overall_risk": 28.05,
-      "Liquidity": 19.81,
-      "Credit": 11.92,
-      "Rates": 44.66,
-      "Market / Macro": 40.68,
-      "Inflationary Pressure": 47.66,
-      "FX Stress": 5.69,
-      "Real Yield": 99.7,
-      "Fed Balance Sheet": 20.83
-    },
-    {
-      "date": "2026-09-20",
-      "overall_risk": 30.1,
+      "date": "2026-09-18",
+      "overall_risk": 29.77,
       "Liquidity": 19.86,
       "Credit": 9.0,
       "Rates": 46.82,
-      "Market / Macro": 48.8,
+      "Market / Macro": 47.59,
       "Inflationary Pressure": 49.69,
       "FX Stress": 4.5,
       "Real Yield": 99.8,
       "Fed Balance Sheet": 20.83
     },
     {
-      "date": "2026-09-23",
-      "overall_risk": 38.14,
-      "Liquidity": 38.88,
-      "Credit": 14.89,
-      "Rates": 47.24,
-      "Market / Macro": 48.61,
-      "Inflationary Pressure": 51.7,
-      "FX Stress": 8.19,
+      "date": "2026-09-21",
+      "overall_risk": 29.35,
+      "Liquidity": 20.16,
+      "Credit": 6.86,
+      "Rates": 44.81,
+      "Market / Macro": 48.4,
+      "Inflationary Pressure": 48.71,
+      "FX Stress": 2.41,
+      "Real Yield": 99.6,
+      "Fed Balance Sheet": 20.83
+    },
+    {
+      "date": "2026-09-24",
+      "overall_risk": 43.97,
+      "Liquidity": 39.52,
+      "Credit": 23.6,
+      "Rates": 56.74,
+      "Market / Macro": 56.94,
+      "Inflationary Pressure": 56.82,
+      "FX Stress": 6.53,
       "Real Yield": 99.9,
       "Fed Balance Sheet": 21.67
     },
     {
-      "date": "2026-09-26",
+      "date": "2026-09-27",
       "overall_risk": 46.38,
       "Liquidity": 41.16,
       "Credit": 40.76,
@@ -15441,79 +15280,79 @@
       "Fed Balance Sheet": 21.67
     },
     {
-      "date": "2026-09-29",
-      "overall_risk": 51.22,
-      "Liquidity": 39.98,
-      "Credit": 53.9,
-      "Rates": 57.36,
-      "Market / Macro": 60.25,
-      "Inflationary Pressure": 57.57,
-      "FX Stress": 8.62,
+      "date": "2026-09-30",
+      "overall_risk": 51.9,
+      "Liquidity": 45.96,
+      "Credit": 56.73,
+      "Rates": 44.78,
+      "Market / Macro": 60.17,
+      "Inflationary Pressure": 52.73,
+      "FX Stress": 8.05,
       "Real Yield": 99.9,
-      "Fed Balance Sheet": 21.67
+      "Fed Balance Sheet": 27.5
     },
     {
-      "date": "2026-10-02",
-      "overall_risk": 49.21,
+      "date": "2026-10-03",
+      "overall_risk": 48.93,
       "Liquidity": 44.04,
       "Credit": 56.53,
       "Rates": 41.78,
-      "Market / Macro": 54.88,
+      "Market / Macro": 53.86,
       "Inflationary Pressure": 50.17,
       "FX Stress": 4.43,
       "Real Yield": 99.8,
       "Fed Balance Sheet": 27.5
     },
     {
-      "date": "2026-10-05",
-      "overall_risk": 48.6,
-      "Liquidity": 44.86,
-      "Credit": 56.59,
-      "Rates": 43.56,
-      "Market / Macro": 50.57,
-      "Inflationary Pressure": 51.45,
-      "FX Stress": 6.23,
-      "Real Yield": 99.9,
+      "date": "2026-10-06",
+      "overall_risk": 46.66,
+      "Liquidity": 45.6,
+      "Credit": 50.39,
+      "Rates": 42.57,
+      "Market / Macro": 47.68,
+      "Inflationary Pressure": 50.89,
+      "FX Stress": 2.27,
+      "Real Yield": 99.5,
       "Fed Balance Sheet": 27.5
     },
     {
-      "date": "2026-10-08",
-      "overall_risk": 43.31,
-      "Liquidity": 37.16,
-      "Credit": 56.5,
-      "Rates": 39.56,
-      "Market / Macro": 43.94,
-      "Inflationary Pressure": 48.08,
-      "FX Stress": 4.09,
-      "Real Yield": 99.1,
-      "Fed Balance Sheet": 23.33
-    },
-    {
-      "date": "2026-10-11",
-      "overall_risk": 43.58,
+      "date": "2026-10-09",
+      "overall_risk": 43.43,
       "Liquidity": 37.53,
       "Credit": 54.98,
       "Rates": 40.32,
-      "Market / Macro": 45.06,
+      "Market / Macro": 44.54,
       "Inflationary Pressure": 48.8,
       "FX Stress": 3.85,
       "Real Yield": 99.3,
       "Fed Balance Sheet": 23.33
     },
     {
-      "date": "2026-10-14",
-      "overall_risk": 47.64,
-      "Liquidity": 36.73,
-      "Credit": 69.25,
-      "Rates": 42.03,
-      "Market / Macro": 49.43,
-      "Inflationary Pressure": 50.42,
-      "FX Stress": 8.3,
-      "Real Yield": 98.7,
+      "date": "2026-10-12",
+      "overall_risk": 43.87,
+      "Liquidity": 37.53,
+      "Credit": 54.91,
+      "Rates": 40.32,
+      "Market / Macro": 46.17,
+      "Inflationary Pressure": 48.8,
+      "FX Stress": 3.85,
+      "Real Yield": 99.3,
+      "Fed Balance Sheet": 23.33
+    },
+    {
+      "date": "2026-10-15",
+      "overall_risk": 46.12,
+      "Liquidity": 37.46,
+      "Credit": 67.84,
+      "Rates": 44.46,
+      "Market / Macro": 42.67,
+      "Inflationary Pressure": 51.34,
+      "FX Stress": 3.87,
+      "Real Yield": 98.5,
       "Fed Balance Sheet": 20.83
     },
     {
-      "date": "2026-10-17",
+      "date": "2026-10-18",
       "overall_risk": 47.35,
       "Liquidity": 36.9,
       "Credit": 73.31,
@@ -15525,19 +15364,19 @@
       "Fed Balance Sheet": 20.83
     },
     {
-      "date": "2026-10-20",
-      "overall_risk": 46.38,
-      "Liquidity": 36.49,
-      "Credit": 75.61,
-      "Rates": 40.99,
-      "Market / Macro": 41.31,
-      "Inflationary Pressure": 49.26,
-      "FX Stress": 1.22,
-      "Real Yield": 98.3,
-      "Fed Balance Sheet": 20.83
+      "date": "2026-10-21",
+      "overall_risk": 45.03,
+      "Liquidity": 38.31,
+      "Credit": 73.8,
+      "Rates": 40.28,
+      "Market / Macro": 35.85,
+      "Inflationary Pressure": 49.17,
+      "FX Stress": 2.35,
+      "Real Yield": 98.1,
+      "Fed Balance Sheet": 22.5
     },
     {
-      "date": "2026-10-23",
+      "date": "2026-10-24",
       "overall_risk": 47.42,
       "Liquidity": 41.71,
       "Credit": 80.85,
@@ -15549,55 +15388,55 @@
       "Fed Balance Sheet": 22.5
     },
     {
-      "date": "2026-10-26",
-      "overall_risk": 47.83,
-      "Liquidity": 42.64,
-      "Credit": 77.5,
-      "Rates": 48.1,
-      "Market / Macro": 33.16,
-      "Inflationary Pressure": 53.86,
-      "FX Stress": 2.65,
-      "Real Yield": 97.6,
+      "date": "2026-10-27",
+      "overall_risk": 47.55,
+      "Liquidity": 44.02,
+      "Credit": 66.16,
+      "Rates": 47.4,
+      "Market / Macro": 38.89,
+      "Inflationary Pressure": 54.71,
+      "FX Stress": 3.01,
+      "Real Yield": 97.4,
       "Fed Balance Sheet": 22.5
     },
     {
-      "date": "2026-10-29",
-      "overall_risk": 49.74,
-      "Liquidity": 54.08,
-      "Credit": 74.75,
-      "Rates": 40.64,
-      "Market / Macro": 31.5,
-      "Inflationary Pressure": 50.38,
-      "FX Stress": 1.58,
-      "Real Yield": 97.1,
-      "Fed Balance Sheet": 30.0
-    },
-    {
-      "date": "2026-11-01",
-      "overall_risk": 53.9,
+      "date": "2026-10-30",
+      "overall_risk": 54.27,
       "Liquidity": 55.24,
       "Credit": 86.9,
       "Rates": 46.71,
-      "Market / Macro": 32.7,
+      "Market / Macro": 34.04,
       "Inflationary Pressure": 53.17,
       "FX Stress": 1.95,
       "Real Yield": 96.5,
       "Fed Balance Sheet": 30.0
     },
     {
-      "date": "2026-11-04",
-      "overall_risk": 48.58,
-      "Liquidity": 46.07,
-      "Credit": 79.39,
-      "Rates": 48.51,
-      "Market / Macro": 29.85,
-      "Inflationary Pressure": 53.48,
-      "FX Stress": 1.89,
-      "Real Yield": 97.1,
+      "date": "2026-11-02",
+      "overall_risk": 56.12,
+      "Liquidity": 55.16,
+      "Credit": 86.73,
+      "Rates": 46.25,
+      "Market / Macro": 41.12,
+      "Inflationary Pressure": 52.98,
+      "FX Stress": 1.84,
+      "Real Yield": 96.8,
+      "Fed Balance Sheet": 30.0
+    },
+    {
+      "date": "2026-11-05",
+      "overall_risk": 54.31,
+      "Liquidity": 44.4,
+      "Credit": 86.43,
+      "Rates": 51.12,
+      "Market / Macro": 45.94,
+      "Inflationary Pressure": 52.97,
+      "FX Stress": 5.6,
+      "Real Yield": 96.1,
       "Fed Balance Sheet": 32.5
     },
     {
-      "date": "2026-11-07",
+      "date": "2026-11-08",
       "overall_risk": 52.57,
       "Liquidity": 41.95,
       "Credit": 85.04,
@@ -15609,79 +15448,79 @@
       "Fed Balance Sheet": 32.5
     },
     {
-      "date": "2026-11-10",
-      "overall_risk": 47.42,
-      "Liquidity": 42.35,
+      "date": "2026-11-11",
+      "overall_risk": 45.93,
+      "Liquidity": 33.99,
       "Credit": 77.9,
       "Rates": 46.32,
-      "Market / Macro": 32.78,
+      "Market / Macro": 38.22,
       "Inflationary Pressure": 51.96,
       "FX Stress": 5.25,
       "Real Yield": 98.3,
-      "Fed Balance Sheet": 32.5
+      "Fed Balance Sheet": 29.17
     },
     {
-      "date": "2026-11-13",
-      "overall_risk": 48.54,
+      "date": "2026-11-14",
+      "overall_risk": 48.39,
       "Liquidity": 34.99,
       "Credit": 72.58,
       "Rates": 71.21,
-      "Market / Macro": 35.85,
+      "Market / Macro": 35.3,
       "Inflationary Pressure": 65.44,
       "FX Stress": 6.93,
       "Real Yield": 99.2,
       "Fed Balance Sheet": 29.17
     },
     {
-      "date": "2026-11-16",
-      "overall_risk": 52.68,
-      "Liquidity": 37.6,
-      "Credit": 79.56,
-      "Rates": 64.62,
-      "Market / Macro": 46.04,
-      "Inflationary Pressure": 63.52,
-      "FX Stress": 6.66,
-      "Real Yield": 99.5,
+      "date": "2026-11-17",
+      "overall_risk": 54.01,
+      "Liquidity": 36.34,
+      "Credit": 84.52,
+      "Rates": 58.89,
+      "Market / Macro": 52.13,
+      "Inflationary Pressure": 59.96,
+      "FX Stress": 5.55,
+      "Real Yield": 98.9,
       "Fed Balance Sheet": 29.17
     },
     {
-      "date": "2026-11-19",
-      "overall_risk": 54.85,
-      "Liquidity": 41.47,
-      "Credit": 89.37,
-      "Rates": 46.26,
-      "Market / Macro": 52.31,
-      "Inflationary Pressure": 53.87,
-      "FX Stress": 6.97,
-      "Real Yield": 98.5,
-      "Fed Balance Sheet": 31.67
-    },
-    {
-      "date": "2026-11-22",
-      "overall_risk": 58.92,
+      "date": "2026-11-20",
+      "overall_risk": 59.38,
       "Liquidity": 42.34,
       "Credit": 94.56,
       "Rates": 60.39,
-      "Market / Macro": 53.94,
+      "Market / Macro": 55.57,
       "Inflationary Pressure": 59.38,
       "FX Stress": 9.69,
       "Real Yield": 97.5,
       "Fed Balance Sheet": 31.67
     },
     {
-      "date": "2026-11-25",
-      "overall_risk": 61.99,
+      "date": "2026-11-23",
+      "overall_risk": 58.66,
+      "Liquidity": 42.46,
+      "Credit": 93.18,
+      "Rates": 57.13,
+      "Market / Macro": 55.72,
+      "Inflationary Pressure": 58.11,
+      "FX Stress": 9.4,
+      "Real Yield": 97.8,
+      "Fed Balance Sheet": 31.67
+    },
+    {
+      "date": "2026-11-26",
+      "overall_risk": 58.76,
       "Liquidity": 55.92,
-      "Credit": 95.26,
+      "Credit": 95.17,
       "Rates": 57.27,
-      "Market / Macro": 48.73,
+      "Market / Macro": 37.27,
       "Inflationary Pressure": 59.42,
       "FX Stress": 8.63,
       "Real Yield": 96.9,
       "Fed Balance Sheet": 36.67
     },
     {
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "overall_risk": 55.22,
       "Liquidity": 58.44,
       "Credit": 93.26,
@@ -15693,39 +15532,39 @@
       "Fed Balance Sheet": 36.67
     },
     {
-      "date": "2026-12-01",
-      "overall_risk": 58.92,
-      "Liquidity": 61.1,
-      "Credit": 89.86,
-      "Rates": 54.55,
-      "Market / Macro": 36.52,
-      "Inflationary Pressure": 63.94,
-      "FX Stress": 7.81,
-      "Real Yield": 98.4,
-      "Fed Balance Sheet": 36.67
-    },
-    {
-      "date": "2026-12-04",
-      "overall_risk": 57.7,
-      "Liquidity": 60.82,
-      "Credit": 87.19,
+      "date": "2026-12-02",
+      "overall_risk": 60.31,
+      "Liquidity": 65.59,
+      "Credit": 88.67,
       "Rates": 56.49,
-      "Market / Macro": 33.32,
-      "Inflationary Pressure": 60.64,
+      "Market / Macro": 35.44,
+      "Inflationary Pressure": 63.52,
       "FX Stress": 7.81,
       "Real Yield": 99.0,
       "Fed Balance Sheet": 37.5
     },
     {
-      "date": "2026-12-04",
-      "overall_risk": 57.7,
+      "date": "2026-12-05",
+      "overall_risk": 60.0,
       "Liquidity": 60.82,
       "Credit": 87.19,
-      "Rates": 56.49,
-      "Market / Macro": 33.32,
-      "Inflationary Pressure": 60.64,
+      "Rates": 60.68,
+      "Market / Macro": 39.15,
+      "Inflationary Pressure": 62.51,
       "FX Stress": 7.81,
-      "Real Yield": 99.0,
+      "Real Yield": 99.8,
+      "Fed Balance Sheet": 37.5
+    },
+    {
+      "date": "2026-12-05",
+      "overall_risk": 60.0,
+      "Liquidity": 60.82,
+      "Credit": 87.19,
+      "Rates": 60.68,
+      "Market / Macro": 39.15,
+      "Inflationary Pressure": 62.51,
+      "FX Stress": 7.81,
+      "Real Yield": 99.8,
       "Fed Balance Sheet": null
     }
   ],
@@ -16938,12 +16777,12 @@
           4.18,
           4.08,
           4.14,
-          4.14
+          4.16
         ],
-        "latest": 4.14,
-        "latest_date": "2026-12-02",
-        "chg_1": 0.0,
-        "chg_20": 16.0
+        "latest": 4.16,
+        "latest_date": "2026-12-03",
+        "chg_1": 2.0,
+        "chg_20": 18.0
       },
       {
         "id": "DCPF1M",
@@ -19617,10 +19456,10 @@
       {
         "id": "DCPN30",
         "label": "30-day AA nonfinancial (H.15)",
-        "latest": 4.14,
-        "latest_date": "2026-12-02",
-        "chg_1": 0.0,
-        "chg_20": 16.0,
+        "latest": 4.16,
+        "latest_date": "2026-12-03",
+        "chg_1": 2.0,
+        "chg_20": 18.0,
         "min": 3.58,
         "max": 4.76,
         "obs": 514
@@ -19634,7 +19473,7 @@
         "chg_20": 6.0,
         "min": 3.6,
         "max": 4.77,
-        "obs": 164
+        "obs": 163
       },
       {
         "id": "RIFSPPNA2P2D30NB",
@@ -19645,7 +19484,7 @@
         "chg_20": 18.0,
         "min": 3.8,
         "max": 4.83,
-        "obs": 613
+        "obs": 612
       },
       {
         "id": "RIFSPPNAAD30NB",
@@ -19656,7 +19495,7 @@
         "chg_20": 18.0,
         "min": 3.58,
         "max": 4.76,
-        "obs": 515
+        "obs": 514
       },
       {
         "id": "DCPN3M",
@@ -19667,15 +19506,15 @@
         "chg_20": 20.0,
         "min": 3.61,
         "max": 4.66,
-        "obs": 235
+        "obs": 234
       },
       {
         "id": "DCPF3M",
         "label": "90-day AA financial (H.15)",
-        "latest": 4.44,
-        "latest_date": "2026-12-02",
-        "chg_1": 0.0,
-        "chg_20": 34.0,
+        "latest": 4.18,
+        "latest_date": "2026-12-03",
+        "chg_1": -26.0,
+        "chg_20": 8.0,
         "min": 3.57,
         "max": 4.67,
         "obs": 323
@@ -19684,7 +19523,7 @@
         "id": "DTB3",
         "label": "3-month Treasury bill, secondary market",
         "latest": 4.22,
-        "latest_date": "2026-12-02",
+        "latest_date": "2026-12-03",
         "chg_1": 0.0,
         "chg_20": 19.0,
         "min": 3.52,
