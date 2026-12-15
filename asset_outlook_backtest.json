@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T20:20:42.989932+00:00",
+  "generated_at": "2026-12-15T02:58:35.128945+00:00",
   "regime_history": [
     {
       "date": "2018-01-31",
@@ -515,6 +515,11 @@
       "date": "2026-07-31",
       "regime_new": "Neutral / Balanced",
       "regime_old": "Neutral / Balanced"
+    },
+    {
+      "date": "2026-08-31",
+      "regime_new": "Neutral / Balanced",
+      "regime_old": "Neutral / Balanced"
     }
   ],
   "new_model": {
@@ -621,12 +626,12 @@
         "hit_rate": 0.4
       },
       "Short Treasuries / T-Bills": {
-        "hits": 31,
-        "total": 31,
+        "hits": 32,
+        "total": 32,
         "by_regime": {
           "Neutral / Balanced": {
-            "hits": 21,
-            "total": 21
+            "hits": 22,
+            "total": 22
           },
           "Inflationary Tightening": {
             "hits": 1,
@@ -752,10 +757,15 @@
         "hit_rate": 0.0
       },
       "Consumer Staples": {
-        "hits": 0,
-        "total": 0,
-        "by_regime": {},
-        "hit_rate": null
+        "hits": 7,
+        "total": 9,
+        "by_regime": {
+          "General Tightening": {
+            "hits": 7,
+            "total": 9
+          }
+        },
+        "hit_rate": 0.778
       },
       "Financials": {
         "hits": 2,
@@ -829,9 +839,9 @@
         "hit_rate": 0.2
       }
     },
-    "overall_hit_rate": 0.447,
-    "hits": 98,
-    "total": 219
+    "overall_hit_rate": 0.463,
+    "hits": 106,
+    "total": 229
   },
   "old_model": {
     "per_asset": {
@@ -913,12 +923,12 @@
         "hit_rate": 0.429
       },
       "Short Treasuries / T-Bills": {
-        "hits": 32,
-        "total": 32,
+        "hits": 33,
+        "total": 33,
         "by_regime": {
           "Neutral / Balanced": {
-            "hits": 25,
-            "total": 25
+            "hits": 26,
+            "total": 26
           },
           "General Tightening": {
             "hits": 7,
@@ -1011,10 +1021,15 @@
         "hit_rate": null
       },
       "Consumer Staples": {
-        "hits": 0,
-        "total": 0,
-        "by_regime": {},
-        "hit_rate": null
+        "hits": 5,
+        "total": 7,
+        "by_regime": {
+          "General Tightening": {
+            "hits": 5,
+            "total": 7
+          }
+        },
+        "hit_rate": 0.714
       },
       "Financials": {
         "hits": 2,
@@ -1072,8 +1087,8 @@
         "hit_rate": 0.286
       }
     },
-    "overall_hit_rate": 0.509,
-    "hits": 84,
-    "total": 165
+    "overall_hit_rate": 0.52,
+    "hits": 90,
+    "total": 173
   }
 }
